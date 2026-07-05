@@ -66,7 +66,7 @@ python server.py
 | image        | file    | 必填     | 输入图片（≤30MB）             |
 | width        | int     | 64       | 图纸列数                      |
 | height       | int     | 64       | 图纸行数                      |
-| max_colors   | int     | 20       | 颜色数量上限                  |
+| preset       | string  | 48       | 颜色预设 ID（24/48/72/96/120/144/221）|
 | dither       | bool    | true     | 是否开启抖动                  |
 | crop_mode    | string  | contain  | `contain` / `cover`           |
 | auto_trim    | bool    | true     | 自动裁切白边/透明边           |
@@ -80,7 +80,7 @@ python server.py
 curl -X POST http://localhost:8000/api/generate \
   -F "image=@photo.jpg" \
   -F "width=49" -F "height=52" \
-  -F "max_colors=20" -F "dither=true" \
+  -F "preset=48" -F "dither=true" \
   -F "crop_mode=contain" -F "export_pdf=true"
 ```
 
@@ -113,7 +113,7 @@ python main.py input.jpg \
 | `--output`       | 输出路径                      | `output.png`|
 | `--width`        | 图纸列数（必填）              | —           |
 | `--height`       | 图纸行数（必填）              | —           |
-| `--max-colors`   | 颜色上限                      | 20          |
+| `--preset`       | 颜色预设 ID（24/48/72/96/120/144/221）| 48    |
 | `--dither`/`--no-dither` | 抖动开关               | 开          |
 | `--quantizer`    | `median_cut` / `kmeans`       | median_cut  |
 | `--color-metric` | `ciede2000` / `cie76`         | ciede2000   |
@@ -142,6 +142,24 @@ python main.py input.jpg \
 - CLI 用 `--palette path/to/your.json` 指定自定义色库。
 - 含 `H1` 透明色（无 `rgb` 字段）作为「不放豆」的空白格，不计入珠子数。
 - 换品牌色库：按相同格式准备 JSON 即可，代码不依赖特定来源。
+
+### 预设色板（presets/）
+
+`presets/` 目录下是按官方在售套装拆分的子色板，便于用户仅加载自己拥有的颜色：
+
+| 文件 | 颜色数 | 对应商品 |
+|------|--------|----------|
+| `preset24.json` | 24 | MB1000-24B（24色组合装） |
+| `preset48.json` | 48 | MB1000-48B（48色组合装） |
+| `preset72.json` | 72 | MB1000-72B（72色组合装） |
+| `preset96.json` | 96 | MB1000-96B（96色组合装） |
+| `preset120.json` | 120 | MB1000-120B（120色组合装） |
+| `preset144.json` | 144 | MB1000-144B（144色组合装） |
+| `preset221.json` | 221 | 全色（等同于 `palette/artkal221.json`） |
+
+数据来源：Artkal 官方商店 [`M-2.6mm Multi-Color Combo`](https://www.artkalfusebeads.com/collections/m-2-6mm-multi-color-combo) 系列商品页面的 **Product Information** 折叠区中公布了每套包含的色号文字列表（非图片），通过浏览器自动化提取并整理至 `data/preset_codes.json`，再由 `tools/generate_presets.py` 生成各预设文件。
+
+验证：每个预设文件中的色号均存在于 `palette/artkal221.json`，无重复、数量匹配，通过 `scripts/validate_presets.py` 校验。
 
 ---
 
@@ -225,7 +243,7 @@ pip install pytest
 pytest
 ```
 
-覆盖：颜色映射、统计、不同比例/尺寸图片、不同 `max_colors`、`contain`/`cover`、抖动开关、多格式输出一致性。
+覆盖：颜色映射、统计、不同比例/尺寸图片、不同预设尺寸（24/48/221）、`contain`/`cover`、抖动开关、多格式输出一致性。
 
 ---
 

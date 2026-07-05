@@ -21,7 +21,7 @@ from dithering import EMPTY, map_to_subset
 from image_loader import load_with_alpha
 from mapper import PaletteMapper
 from models import Cell, PaletteColor, Pattern
-from palette_loader import DEFAULT_PALETTE_PATH, load_palette
+from palette_loader import list_presets, load_preset_palette
 from quantizer import make_quantizer
 from resize import resize_pair
 from statistics import compute_statistics
@@ -74,7 +74,7 @@ def build_pattern(
     content_pixels = rgb_grid[~empty_grid]
     if content_pixels.size == 0:
         content_pixels = rgb_grid.reshape(-1, 3)
-    reps, _ = quantizer.quantize_pixels(content_pixels.astype(np.uint8), config.max_colors)
+    reps, _ = quantizer.quantize_pixels(content_pixels.astype(np.uint8), len(solid))
 
     mapper = PaletteMapper(solid, metric=config.color_metric)
     subset: list[PaletteColor] = []
@@ -106,8 +106,9 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> Config:
     p.add_argument("--output", default="output.png", help="output path")
     p.add_argument("--width", type=int, required=True, help="grid columns")
     p.add_argument("--height", type=int, required=True, help="grid rows")
-    p.add_argument("--palette", default="", help="palette json path")
-    p.add_argument("--max-colors", type=int, default=20)
+    preset_choices = [p["id"] for p in list_presets()]
+    p.add_argument("--preset", default="48", choices=preset_choices,
+                   help="color preset id (matches presets/preset<N>.json)")
     p.add_argument("--dither", dest="dither", action="store_true", default=True)
     p.add_argument("--no-dither", dest="dither", action="store_false")
     p.add_argument("--quantizer", choices=[q.value for q in Quantizer],
@@ -139,8 +140,7 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> Config:
         output=a.output,
         width=a.width,
         height=a.height,
-        palette=a.palette,
-        max_colors=a.max_colors,
+        preset=a.preset,
         dither=a.dither,
         quantizer=Quantizer(a.quantizer),
         color_metric=ColorMetric(a.color_metric),
@@ -160,7 +160,7 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> Config:
 
 
 def run(cfg: Config) -> Pattern:
-    palette = load_palette(cfg.palette or None)
+    palette = load_preset_palette(cfg.preset)
     rgb, empty_mask = load_with_alpha(cfg.input)
     t0 = time.time()
     pattern = build_pattern(rgb, empty_mask, cfg, palette)

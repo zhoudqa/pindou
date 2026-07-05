@@ -127,8 +127,8 @@
         </div>
 
         <div class="form-group" style="margin-bottom:14px">
-          <label data-i18n="maxColors">Max Colors <span id="cVal">20</span></label>
-          <input type="range" id="maxColors" min="2" max="221" value="20">
+          <label data-i18n="preset">Color Preset</label>
+          <select id="preset"></select>
         </div>
 
         <div class="form-row">
@@ -182,7 +182,7 @@ const I18N = {
     title:'Bead Pattern Generator', subtitle:'Artkal 221 — Convert any image into a bead pattern',
     sourceImage:'Source Image', pattern:'Pattern', settings:'Settings',
     dropHint:'Drag & drop an image (≤30MB), or ', browse:'browse',
-    width:'Width', height:'Height', maxColors:'Max Colors',
+    width:'Width', height:'Height', preset:'Color Preset', presetHint:' colors',
     cropMode:'Crop Mode', contain:'Contain', cover:'Cover',
     trimMargin:'Trim Margin', none:'None', cell1:'1 cell', cell2:'2 cells', cell3:'3 cells', cell4:'4 cells',
     dithering:'Dithering', autoTrim:'Auto Trim', exportPdf:'Export PDF', exportExcel:'Export Excel',
@@ -196,7 +196,7 @@ const I18N = {
     title:'串珠图案生成器', subtitle:'Artkal 221 — 将任意图片转换为串珠图案',
     sourceImage:'源图片', pattern:'图案', settings:'设置',
     dropHint:'拖放图片至此（≤30MB），或', browse:'选择文件',
-    width:'宽度', height:'高度', maxColors:'最大颜色数',
+    width:'宽度', height:'高度', preset:'颜色预设', presetHint:' 色',
     cropMode:'裁剪模式', contain:'包含', cover:'填充',
     trimMargin:'空白边距', none:'无', cell1:'1格', cell2:'2格', cell3:'3格', cell4:'4格',
     dithering:'抖动', autoTrim:'自动修剪', exportPdf:'导出 PDF', exportExcel:'导出 Excel',
@@ -253,17 +253,31 @@ const downloadBtns = document.getElementById('downloadBtns');
 const toast = document.getElementById('toast');
 const wSlider = document.getElementById('width');
 const hSlider = document.getElementById('height');
-const cSlider = document.getElementById('maxColors');
+const presetSelect = document.getElementById('preset');
 const wVal = document.getElementById('wVal');
 const hVal = document.getElementById('hVal');
-const cVal = document.getElementById('cVal');
 
 let currentFile = null;
 const MAX_MB = 30;
 
 wSlider.oninput = () => wVal.textContent = wSlider.value;
 hSlider.oninput = () => hVal.textContent = hSlider.value;
-cSlider.oninput = () => cVal.textContent = cSlider.value;
+
+// Load presets from the API and populate the dropdown
+fetch('/api/presets')
+  .then(r => r.json())
+  .then(presets => {
+    presets.forEach(p => {
+      const opt = document.createElement('option');
+      opt.value = p.id;
+      opt.textContent = p.name + ' (' + p.count + t('presetHint') + ')';
+      presetSelect.appendChild(opt);
+    });
+    // Set default from URL param or server default
+    const params = new URLSearchParams(location.search);
+    const def = params.get('preset') || '48';
+    if (presets.some(p => p.id === def)) presetSelect.value = def;
+  });
 
 dropZone.onclick = () => fileInput.click();
 dropZone.ondragover = e => { e.preventDefault(); dropZone.classList.add('dragover'); };
@@ -296,7 +310,7 @@ genBtn.onclick = async () => {
   fd.append('image', currentFile);
   fd.append('width', wSlider.value);
   fd.append('height', hSlider.value);
-  fd.append('max_colors', cSlider.value);
+  fd.append('preset', presetSelect.value);
   fd.append('dither', document.getElementById('dither').checked);
   fd.append('crop_mode', document.getElementById('cropMode').value);
   fd.append('auto_trim', document.getElementById('autoTrim').checked);

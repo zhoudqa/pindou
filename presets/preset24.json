@@ -1,0 +1,32 @@
+{
+  "name": "Artkal Mini 24",
+  "brand": "Artkal",
+  "series": "Mini 2.6mm",
+  "totalColors": 24,
+  "colors": [
+    "A4",
+    "A6",
+    "A7",
+    "B3",
+    "B5",
+    "B8",
+    "C3",
+    "C5",
+    "C8",
+    "D9",
+    "D6",
+    "D7",
+    "E2",
+    "E4",
+    "F5",
+    "G1",
+    "G5",
+    "G7",
+    "H1",
+    "H2",
+    "H3",
+    "H4",
+    "H5",
+    "H7"
+  ]
+}

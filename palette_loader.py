@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import json
 import os
-from typing import Iterable
+from typing import Iterable, Optional
 
 import numpy as np
 
@@ -15,6 +15,10 @@ from lab import rgb_to_lab
 from models import PaletteColor
 
 DEFAULT_PALETTE_PATH = os.path.join(os.path.dirname(__file__), "palette", "artkal221.json")
+PRESETS_DIR = os.path.join(os.path.dirname(__file__), "presets")
+
+_master_cache: Optional[list["PaletteColor"]] = None
+_preset_cache: dict[str, list["PaletteColor"]] = {}
 
 
 def _entry_colors(data) -> Iterable[dict]:
@@ -81,4 +85,73 @@ def load_palette(path: str | None = None) -> list[PaletteColor]:
     return colors
 
 
-__all__ = ["load_palette", "DEFAULT_PALETTE_PATH"]
+def _load_master_cached() -> list[PaletteColor]:
+    """Return the full master palette, loading it once and caching the result."""
+    global _master_cache
+    if _master_cache is None:
+        _master_cache = load_palette()
+    return _master_cache
+
+
+def list_presets() -> list[dict]:
+    """Scan ``presets/*.json`` and return a catalog sorted by color count.
+
+    Each entry: ``{"id": "48", "name": "Artkal Mini 48", "count": 48,
+    "series": "Mini 2.6mm"}``.
+    """
+    catalog: list[dict] = []
+    if not os.path.isdir(PRESETS_DIR):
+        return catalog
+    for fname in os.listdir(PRESETS_DIR):
+        if not (fname.startswith("preset") and fname.endswith(".json")):
+            continue
+        path = os.path.join(PRESETS_DIR, fname)
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+        except (OSError, json.JSONDecodeError):
+            continue
+        num = fname[len("preset"):-len(".json")]
+        if not num.isdigit():
+            continue
+        catalog.append({
+            "id": num,
+            "name": data.get("name", f"Artkal Mini {num}"),
+            "count": data.get("totalColors", len(data.get("colors", []))),
+            "series": data.get("series", "Mini 2.6mm"),
+        })
+    catalog.sort(key=lambda p: int(p["id"]))
+    return catalog
+
+
+def load_preset_palette(preset_id: str) -> list[PaletteColor]:
+    """Return the master palette filtered to the codes listed in a preset file.
+
+    ``preset_id`` is the numeric suffix, e.g. ``"48"`` -> ``presets/preset48.json``.
+    The returned list keeps full color data (rgb/lab) from the master palette,
+    restricted to the preset's codes. This guarantees that downstream mapping
+    can only ever select colors that exist in the preset.
+    """
+    if preset_id in _preset_cache:
+        return _preset_cache[preset_id]
+    path = os.path.join(PRESETS_DIR, f"preset{preset_id}.json")
+    if not os.path.isfile(path):
+        raise FileNotFoundError(f"Preset not found: preset{preset_id}.json")
+    with open(path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    codes = {str(c).strip() for c in data.get("colors", [])}
+    master = _load_master_cached()
+    filtered = [c for c in master if c.code in codes]
+    if not filtered:
+        raise ValueError(f"Preset preset{preset_id}.json has no colors matching the master palette")
+    _preset_cache[preset_id] = filtered
+    return filtered
+
+
+__all__ = [
+    "load_palette",
+    "load_preset_palette",
+    "list_presets",
+    "DEFAULT_PALETTE_PATH",
+    "PRESETS_DIR",
+]

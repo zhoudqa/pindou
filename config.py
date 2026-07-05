@@ -27,8 +27,7 @@ class Config:
     output: str = "output.png"
     width: int = 49
     height: int = 52
-    palette: str = ""
-    max_colors: int = 20
+    preset: str = "48"
     dither: bool = True
     quantizer: Quantizer = Quantizer.MEDIAN_CUT
     color_metric: ColorMetric = ColorMetric.CIEDE2000

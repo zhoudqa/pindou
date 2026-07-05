@@ -17,14 +17,14 @@ import uvicorn
 from config import Config, CropMode
 from image_loader import load_with_alpha
 from main import build_pattern
-from palette_loader import load_palette
+from palette_loader import list_presets, load_preset_palette
 from renderer_png import render_png
 from statistics import compute_statistics
 
 OUTPUTS_DIR = Path(__file__).parent / "outputs"
 STATIC_DIR = Path(__file__).parent / "static"
-PALETTE = load_palette()
 OUTPUTS_DIR.mkdir(exist_ok=True)
+_AVAILABLE_PRESETS = {p["id"] for p in list_presets()}
 
 # ---- Usage logging (business-level, daily-rotated) ----
 LOGS_DIR = Path(__file__).parent / "logs"
@@ -100,13 +100,19 @@ async def index() -> HTMLResponse:
     return HTMLResponse((STATIC_DIR / "index.html").read_text())
 
 
+@app.get("/api/presets")
+async def presets() -> JSONResponse:
+    """Return the available color presets for the frontend dropdown."""
+    return JSONResponse(list_presets())
+
+
 @app.post("/api/generate")
 async def generate(
     request: Request,
     image: UploadFile = File(...),
     width: int = Form(64),
     height: int = Form(64),
-    max_colors: int = Form(20),
+    preset: str = Form("48"),
     dither: bool = Form(True),
     crop_mode: str = Form("contain"),
     auto_trim: bool = Form(True),
@@ -118,10 +124,13 @@ async def generate(
     ua = request.headers.get("user-agent", "")
     t0 = time.time()
 
+    if preset not in _AVAILABLE_PRESETS:
+        raise HTTPException(status_code=400, detail=f"Unknown preset: {preset}")
+
     def _log(status: str, **extra):
         rec = {
             "ip": ip, "ua": ua, "filename": image.filename or "",
-            "width": width, "height": height, "max_colors": max_colors,
+            "width": width, "height": height, "preset": preset,
             "dither": dither, "crop_mode": crop_mode, "auto_trim": auto_trim,
             "export_pdf": export_pdf, "export_excel": export_excel,
             "status": status, "ms": int((time.time() - t0) * 1000),
@@ -153,7 +162,7 @@ async def generate(
     cfg = Config(
         width=width,
         height=height,
-        max_colors=max_colors,
+        preset=preset,
         dither=dither,
         crop_mode=CropMode(crop_mode),
         auto_trim=auto_trim,
@@ -162,8 +171,9 @@ async def generate(
     )
 
     try:
+        palette = load_preset_palette(preset)
         rgb, empty_mask = load_with_alpha(str(input_path))
-        pattern = build_pattern(rgb, empty_mask, cfg, PALETTE)
+        pattern = build_pattern(rgb, empty_mask, cfg, palette)
         stats = compute_statistics(pattern)
 
         token = uuid.uuid4().hex[:12]

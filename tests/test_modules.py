@@ -7,7 +7,7 @@ import pytest
 from PIL import Image
 
 from config import Config, CropMode, ColorMetric
-from palette_loader import load_palette
+from palette_loader import load_palette, list_presets, load_preset_palette
 from mapper import PaletteMapper
 from resize import resize_image
 from quantizer import MedianCutQuantizer, KMeansQuantizer
@@ -25,6 +25,45 @@ def test_load_palette_artkal():
     assert all(p.rgb is not None and p.lab is not None for p in solid)
     codes = {p.code for p in pal}
     assert "A1" in codes
+
+
+def test_list_presets_contains_known_sets():
+    catalog = list_presets()
+    ids = {p["id"] for p in catalog}
+    for known in ("24", "48", "72", "96", "120", "144", "221"):
+        assert known in ids, f"Missing preset {known} in catalog"
+    prev = 0
+    for p in catalog:
+        assert int(p["id"]) > prev
+        prev = int(p["id"])
+
+
+def test_load_preset_palette_filters_correctly():
+    preset_colors = load_preset_palette("24")
+    codes = {c.code for c in preset_colors}
+    assert "A4" in codes
+    assert "A1" not in codes  # A1 is not in the 24-set
+    assert len(codes) <= 24
+    # All colors must have valid rgb/lab (except transparent H1)
+    for c in preset_colors:
+        if not c.transparent:
+            assert c.rgb is not None
+            assert c.lab is not None
+
+
+def test_load_preset_palette_221_is_full_master():
+    master = load_palette()
+    full = load_preset_palette("221")
+    assert len(full) == len(master)
+    assert [c.code for c in full] == [c.code for c in master]
+
+
+def test_load_preset_palette_all_codes_in_master():
+    master_codes = {c.code for c in load_palette()}
+    for pid in ("24", "48", "72", "221"):
+        p = load_preset_palette(pid)
+        for c in p:
+            assert c.code in master_codes, f"Code {c.code} from preset{pid} not in master"
 
 
 def test_mapper_nearest_is_itself():
@@ -134,7 +173,7 @@ def test_reproducibility_same_input_same_output():
     img = rng.integers(0, 256, size=(30, 30, 3), dtype=np.uint8)
     empty = np.zeros((30, 30), dtype=bool)
     pal = load_palette()
-    cfg = Config(width=20, height=20, max_colors=12, dither=True, seed=42, auto_trim=False)
+    cfg = Config(width=20, height=20, dither=True, seed=42, auto_trim=False)
     import main as main_mod
     p1 = main_mod.build_pattern(img, empty, cfg, pal)
     p2 = main_mod.build_pattern(img, empty, cfg, pal)
@@ -158,7 +197,7 @@ def test_transparent_pixels_become_h1_and_excluded_from_stats():
     rgb[:, :4] = (220, 20, 20)
     empty = np.zeros((8, 8), dtype=bool)
     empty[:, 4:] = True
-    cfg = Config(width=8, height=8, max_colors=5, dither=False, auto_trim=False)
+    cfg = Config(width=8, height=8, dither=False, auto_trim=False)
     import main as main_mod
     p = main_mod.build_pattern(rgb, empty, cfg, pal)
     right_codes = {p.cells[y][x].color.code for y in range(8) for x in range(4, 8)}
@@ -179,7 +218,7 @@ def test_autocrop_removes_large_empty_border():
     empty[60:, :] = True
     empty[:, :40] = True
     empty[:, 60:] = True
-    cfg = Config(width=20, height=20, max_colors=5, dither=False, auto_trim=True, trim_margin=2)
+    cfg = Config(width=20, height=20, dither=False, auto_trim=True, trim_margin=2)
     import main as main_mod
     p = main_mod.build_pattern(rgb, empty, cfg, pal)
     h1 = [c for c in pal if c.transparent][0]

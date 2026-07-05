@@ -52,7 +52,7 @@
 | width        | int   | 必填              |
 | height       | int   | 必填              |
 | palette      | json  | artkal221.json  |
-| max_colors   | int   | 20              |
+| preset   | string | 48              |
 | dither       | bool  | true            |
 | quantizer    | enum  | median_cut      |
 | color_metric | enum  | ciede2000       |
@@ -658,7 +658,7 @@ colormath（可选）
 * 不同比例图片（横图、竖图、正方形）
 * 小尺寸（16×16、32×32）
 * 大尺寸（200×200 以上）
-* 不同 `max_colors`（10、20、50、100）
+* 不同预设尺寸（24、48、221）
 * `contain` / `cover`
 * 开启/关闭抖动
 * PNG、PDF、Excel 输出一致性
