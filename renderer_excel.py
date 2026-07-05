@@ -1,0 +1,93 @@
+"""Excel renderer (spec section 13).
+
+Sheet1: the pattern grid (colored cells labeled with color codes)
+Sheet2: color statistics (code / count)
+Sheet3: color information (code / name / hex / rgb / count)
+"""
+from __future__ import annotations
+
+from openpyxl import Workbook
+from openpyxl.styles import Alignment, Font, PatternFill
+from openpyxl.utils import get_column_letter
+
+from models import Pattern
+from statistics import Stats
+from utils import text_color_for_bg
+
+
+def render_excel(pattern: Pattern, stats: Stats, output: str) -> None:
+    wb = Workbook()
+
+    # Sheet 1: pattern grid
+    ws = wb.active
+    ws.title = "Pattern"
+    center = Alignment(horizontal="center", vertical="center")
+    for y in range(pattern.height):
+        ws.row_dimensions[y + 2].height = 26
+        for x in range(pattern.width):
+            color = pattern.cells[y][x].color
+            cell = ws.cell(row=y + 2, column=x + 2, value=color.code)
+            cell.fill = PatternFill("solid", fgColor=color.hex.lstrip("#"))
+            txt = "%02X%02X%02X" % text_color_for_bg(color.rgb)
+            cell.font = Font(color=txt, size=8, bold=True)
+            cell.alignment = center
+    # axis headers
+    ws.cell(row=1, column=1, value="")
+    for x in range(pattern.width):
+        c = ws.cell(row=1, column=x + 2, value=x + 1)
+        c.font = Font(bold=True)
+        c.alignment = center
+    for y in range(pattern.height):
+        c = ws.cell(row=y + 2, column=1, value=y + 1)
+        c.font = Font(bold=True)
+        c.alignment = center
+    ws.column_dimensions["A"].width = 5
+    for x in range(pattern.width):
+        ws.column_dimensions[get_column_letter(x + 2)].width = 5
+
+    # Sheet 2: statistics
+    ws2 = wb.create_sheet("Statistics")
+    ws2.append(["Code", "Color", "Count"])
+    for col in (1, 2, 3):
+        ws2.cell(row=1, column=col).font = Font(bold=True)
+    for i, (code, hex_, count) in enumerate(stats.counts, start=2):
+        ws2.cell(row=i, column=1, value=code)
+        cc = ws2.cell(row=i, column=2, value=hex_)
+        cc.fill = PatternFill("solid", fgColor=hex_.lstrip("#"))
+        ws2.cell(row=i, column=3, value=count)
+    total_row = len(stats.counts) + 2
+    ws2.cell(row=total_row, column=1, value="Total Colors").font = Font(bold=True)
+    ws2.cell(row=total_row, column=2, value=stats.total_colors)
+    ws2.cell(row=total_row + 1, column=1, value="Total Beads").font = Font(bold=True)
+    ws2.cell(row=total_row + 1, column=2, value=stats.total_beads)
+    for col, w in zip("ABC", (10, 14, 10)):
+        ws2.column_dimensions[col].width = w
+
+    # Sheet 3: color information
+    ws3 = wb.create_sheet("Colors")
+    ws3.append(["Code", "Name", "Hex", "R", "G", "B", "Count"])
+    for col in range(1, 8):
+        ws3.cell(row=1, column=col).font = Font(bold=True)
+    code_to_count = {c[0]: c[2] for c in stats.counts}
+    seen = set()
+    row = 2
+    for color in pattern.iter_colors():
+        if color.code in seen:
+            continue
+        seen.add(color.code)
+        ws3.cell(row=row, column=1, value=color.code)
+        ws3.cell(row=row, column=2, value=color.name)
+        cc = ws3.cell(row=row, column=3, value=color.hex)
+        cc.fill = PatternFill("solid", fgColor=color.hex.lstrip("#"))
+        ws3.cell(row=row, column=4, value=color.rgb[0])
+        ws3.cell(row=row, column=5, value=color.rgb[1])
+        ws3.cell(row=row, column=6, value=color.rgb[2])
+        ws3.cell(row=row, column=7, value=code_to_count.get(color.code, 0))
+        row += 1
+    for col, w in zip("ABCDEFG", (10, 22, 10, 6, 6, 6, 10)):
+        ws3.column_dimensions[col].width = w
+
+    wb.save(output)
+
+
+__all__ = ["render_excel"]

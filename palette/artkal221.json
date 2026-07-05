@@ -1,0 +1,2216 @@
+{
+  "name": "Artkal Mini Beads 2.6mm",
+  "brand": "Artkal",
+  "series": "M-2.6MM Mini",
+  "version": "2025",
+  "source": "M_MINI_Beads_RGB_Color_Chart_2025.pdf",
+  "count": 221,
+  "colors": [
+    {
+      "code": "A1",
+      "name": "Yellow/Orange 1",
+      "rgb": [
+        255,
+        246,
+        212
+      ],
+      "hex": "#FFF6D4"
+    },
+    {
+      "code": "A2",
+      "name": "Yellow/Orange 2",
+      "rgb": [
+        246,
+        249,
+        229
+      ],
+      "hex": "#F6F9E5"
+    },
+    {
+      "code": "A3",
+      "name": "Yellow/Orange 3",
+      "rgb": [
+        255,
+        251,
+        170
+      ],
+      "hex": "#FFFBAA"
+    },
+    {
+      "code": "A4",
+      "name": "Yellow/Orange 4",
+      "rgb": [
+        255,
+        223,
+        88
+      ],
+      "hex": "#FFDF58"
+    },
+    {
+      "code": "A5",
+      "name": "Yellow/Orange 5",
+      "rgb": [
+        254,
+        207,
+        77
+      ],
+      "hex": "#FECF4D"
+    },
+    {
+      "code": "A6",
+      "name": "Yellow/Orange 6",
+      "rgb": [
+        255,
+        168,
+        12
+      ],
+      "hex": "#FFA80C"
+    },
+    {
+      "code": "A7",
+      "name": "Yellow/Orange 7",
+      "rgb": [
+        255,
+        136,
+        55
+      ],
+      "hex": "#FF8837"
+    },
+    {
+      "code": "A8",
+      "name": "Yellow/Orange 8",
+      "rgb": [
+        234,
+        196,
+        49
+      ],
+      "hex": "#EAC431"
+    },
+    {
+      "code": "A9",
+      "name": "Yellow/Orange 9",
+      "rgb": [
+        241,
+        170,
+        143
+      ],
+      "hex": "#F1AA8F"
+    },
+    {
+      "code": "A10",
+      "name": "Yellow/Orange 10",
+      "rgb": [
+        255,
+        143,
+        66
+      ],
+      "hex": "#FF8F42"
+    },
+    {
+      "code": "A11",
+      "name": "Yellow/Orange 11",
+      "rgb": [
+        255,
+        225,
+        161
+      ],
+      "hex": "#FFE1A1"
+    },
+    {
+      "code": "A12",
+      "name": "Yellow/Orange 12",
+      "rgb": [
+        244,
+        179,
+        156
+      ],
+      "hex": "#F4B39C"
+    },
+    {
+      "code": "A13",
+      "name": "Yellow/Orange 13",
+      "rgb": [
+        255,
+        177,
+        0
+      ],
+      "hex": "#FFB100"
+    },
+    {
+      "code": "A14",
+      "name": "Yellow/Orange 14",
+      "rgb": [
+        255,
+        101,
+        16
+      ],
+      "hex": "#FF6510"
+    },
+    {
+      "code": "A15",
+      "name": "Yellow/Orange 15",
+      "rgb": [
+        218,
+        240,
+        92
+      ],
+      "hex": "#DAF05C"
+    },
+    {
+      "code": "A16",
+      "name": "Yellow/Orange 16",
+      "rgb": [
+        249,
+        251,
+        190
+      ],
+      "hex": "#F9FBBE"
+    },
+    {
+      "code": "A17",
+      "name": "Yellow/Orange 17",
+      "rgb": [
+        255,
+        217,
+        118
+      ],
+      "hex": "#FFD976"
+    },
+    {
+      "code": "A18",
+      "name": "Yellow/Orange 18",
+      "rgb": [
+        255,
+        202,
+        154
+      ],
+      "hex": "#FFCA9A"
+    },
+    {
+      "code": "A19",
+      "name": "Yellow/Orange 19",
+      "rgb": [
+        236,
+        122,
+        146
+      ],
+      "hex": "#EC7A92"
+    },
+    {
+      "code": "A20",
+      "name": "Yellow/Orange 20",
+      "rgb": [
+        229,
+        190,
+        85
+      ],
+      "hex": "#E5BE55"
+    },
+    {
+      "code": "A21",
+      "name": "Yellow/Orange 21",
+      "rgb": [
+        255,
+        229,
+        150
+      ],
+      "hex": "#FFE596"
+    },
+    {
+      "code": "A22",
+      "name": "Yellow/Orange 22",
+      "rgb": [
+        247,
+        232,
+        152
+      ],
+      "hex": "#F7E898"
+    },
+    {
+      "code": "A23",
+      "name": "Yellow/Orange 23",
+      "rgb": [
+        240,
+        203,
+        177
+      ],
+      "hex": "#F0CBB1"
+    },
+    {
+      "code": "A24",
+      "name": "Yellow/Orange 24",
+      "rgb": [
+        245,
+        252,
+        209
+      ],
+      "hex": "#F5FCD1"
+    },
+    {
+      "code": "A25",
+      "name": "Yellow/Orange 25",
+      "rgb": [
+        246,
+        212,
+        135
+      ],
+      "hex": "#F6D487"
+    },
+    {
+      "code": "A26",
+      "name": "Yellow/Orange 26",
+      "rgb": [
+        255,
+        203,
+        75
+      ],
+      "hex": "#FFCB4B"
+    },
+    {
+      "code": "B1",
+      "name": "Green 1",
+      "rgb": [
+        210,
+        227,
+        24
+      ],
+      "hex": "#D2E318"
+    },
+    {
+      "code": "B2",
+      "name": "Green 2",
+      "rgb": [
+        121,
+        205,
+        65
+      ],
+      "hex": "#79CD41"
+    },
+    {
+      "code": "B3",
+      "name": "Green 3",
+      "rgb": [
+        130,
+        215,
+        161
+      ],
+      "hex": "#82D7A1"
+    },
+    {
+      "code": "B4",
+      "name": "Green 4",
+      "rgb": [
+        101,
+        223,
+        79
+      ],
+      "hex": "#65DF4F"
+    },
+    {
+      "code": "B5",
+      "name": "Green 5",
+      "rgb": [
+        95,
+        200,
+        115
+      ],
+      "hex": "#5FC873"
+    },
+    {
+      "code": "B6",
+      "name": "Green 6",
+      "rgb": [
+        73,
+        209,
+        174
+      ],
+      "hex": "#49D1AE"
+    },
+    {
+      "code": "B7",
+      "name": "Green 7",
+      "rgb": [
+        0,
+        150,
+        150
+      ],
+      "hex": "#009696"
+    },
+    {
+      "code": "B8",
+      "name": "Green 8",
+      "rgb": [
+        8,
+        119,
+        79
+      ],
+      "hex": "#08774F"
+    },
+    {
+      "code": "B9",
+      "name": "Green 9",
+      "rgb": [
+        24,
+        56,
+        35
+      ],
+      "hex": "#183823"
+    },
+    {
+      "code": "B10",
+      "name": "Green 10",
+      "rgb": [
+        131,
+        207,
+        195
+      ],
+      "hex": "#83CFC3"
+    },
+    {
+      "code": "B11",
+      "name": "Green 11",
+      "rgb": [
+        90,
+        106,
+        39
+      ],
+      "hex": "#5A6A27"
+    },
+    {
+      "code": "B12",
+      "name": "Green 12",
+      "rgb": [
+        4,
+        95,
+        69
+      ],
+      "hex": "#045F45"
+    },
+    {
+      "code": "B13",
+      "name": "Green 13",
+      "rgb": [
+        226,
+        255,
+        179
+      ],
+      "hex": "#E2FFB3"
+    },
+    {
+      "code": "B14",
+      "name": "Green 14",
+      "rgb": [
+        157,
+        209,
+        46
+      ],
+      "hex": "#9DD12E"
+    },
+    {
+      "code": "B15",
+      "name": "Green 15",
+      "rgb": [
+        37,
+        75,
+        60
+      ],
+      "hex": "#254B3C"
+    },
+    {
+      "code": "B16",
+      "name": "Green 16",
+      "rgb": [
+        208,
+        252,
+        173
+      ],
+      "hex": "#D0FCAD"
+    },
+    {
+      "code": "B17",
+      "name": "Green 17",
+      "rgb": [
+        140,
+        161,
+        42
+      ],
+      "hex": "#8CA12A"
+    },
+    {
+      "code": "B18",
+      "name": "Green 18",
+      "rgb": [
+        210,
+        217,
+        88
+      ],
+      "hex": "#D2D958"
+    },
+    {
+      "code": "B19",
+      "name": "Green 19",
+      "rgb": [
+        73,
+        188,
+        169
+      ],
+      "hex": "#49BCA9"
+    },
+    {
+      "code": "B20",
+      "name": "Green 20",
+      "rgb": [
+        232,
+        253,
+        236
+      ],
+      "hex": "#E8FDEC"
+    },
+    {
+      "code": "B21",
+      "name": "Green 21",
+      "rgb": [
+        24,
+        139,
+        129
+      ],
+      "hex": "#188B81"
+    },
+    {
+      "code": "B22",
+      "name": "Green 22",
+      "rgb": [
+        12,
+        92,
+        91
+      ],
+      "hex": "#0C5C5B"
+    },
+    {
+      "code": "B23",
+      "name": "Green 23",
+      "rgb": [
+        61,
+        70,
+        27
+      ],
+      "hex": "#3D461B"
+    },
+    {
+      "code": "B24",
+      "name": "Green 24",
+      "rgb": [
+        234,
+        252,
+        182
+      ],
+      "hex": "#EAFCB6"
+    },
+    {
+      "code": "B25",
+      "name": "Green 25",
+      "rgb": [
+        83,
+        135,
+        113
+      ],
+      "hex": "#538771"
+    },
+    {
+      "code": "B26",
+      "name": "Green 26",
+      "rgb": [
+        138,
+        122,
+        64
+      ],
+      "hex": "#8A7A40"
+    },
+    {
+      "code": "B27",
+      "name": "Green 27",
+      "rgb": [
+        210,
+        222,
+        182
+      ],
+      "hex": "#D2DEB6"
+    },
+    {
+      "code": "B28",
+      "name": "Green 28",
+      "rgb": [
+        159,
+        244,
+        194
+      ],
+      "hex": "#9FF4C2"
+    },
+    {
+      "code": "B29",
+      "name": "Green 29",
+      "rgb": [
+        187,
+        215,
+        71
+      ],
+      "hex": "#BBD747"
+    },
+    {
+      "code": "B30",
+      "name": "Green 30",
+      "rgb": [
+        245,
+        255,
+        230
+      ],
+      "hex": "#F5FFE6"
+    },
+    {
+      "code": "B31",
+      "name": "Green 31",
+      "rgb": [
+        191,
+        225,
+        194
+      ],
+      "hex": "#BFE1C2"
+    },
+    {
+      "code": "B32",
+      "name": "Green 32",
+      "rgb": [
+        159,
+        186,
+        92
+      ],
+      "hex": "#9FBA5C"
+    },
+    {
+      "code": "C1",
+      "name": "Blue/Cyan 1",
+      "rgb": [
+        213,
+        227,
+        222
+      ],
+      "hex": "#D5E3DE"
+    },
+    {
+      "code": "C2",
+      "name": "Blue/Cyan 2",
+      "rgb": [
+        187,
+        241,
+        244
+      ],
+      "hex": "#BBF1F4"
+    },
+    {
+      "code": "C3",
+      "name": "Blue/Cyan 3",
+      "rgb": [
+        115,
+        192,
+        223
+      ],
+      "hex": "#73C0DF"
+    },
+    {
+      "code": "C4",
+      "name": "Blue/Cyan 4",
+      "rgb": [
+        51,
+        179,
+        225
+      ],
+      "hex": "#33B3E1"
+    },
+    {
+      "code": "C5",
+      "name": "Blue/Cyan 5",
+      "rgb": [
+        0,
+        163,
+        202
+      ],
+      "hex": "#00A3CA"
+    },
+    {
+      "code": "C6",
+      "name": "Blue/Cyan 6",
+      "rgb": [
+        88,
+        160,
+        217
+      ],
+      "hex": "#58A0D9"
+    },
+    {
+      "code": "C7",
+      "name": "Blue/Cyan 7",
+      "rgb": [
+        5,
+        136,
+        204
+      ],
+      "hex": "#0588CC"
+    },
+    {
+      "code": "C8",
+      "name": "Blue/Cyan 8",
+      "rgb": [
+        0,
+        95,
+        158
+      ],
+      "hex": "#005F9E"
+    },
+    {
+      "code": "C9",
+      "name": "Blue/Cyan 9",
+      "rgb": [
+        8,
+        111,
+        185
+      ],
+      "hex": "#086FB9"
+    },
+    {
+      "code": "C10",
+      "name": "Blue/Cyan 10",
+      "rgb": [
+        82,
+        180,
+        224
+      ],
+      "hex": "#52B4E0"
+    },
+    {
+      "code": "C11",
+      "name": "Blue/Cyan 11",
+      "rgb": [
+        0,
+        169,
+        185
+      ],
+      "hex": "#00A9B9"
+    },
+    {
+      "code": "C12",
+      "name": "Blue/Cyan 12",
+      "rgb": [
+        28,
+        55,
+        90
+      ],
+      "hex": "#1C375A"
+    },
+    {
+      "code": "C13",
+      "name": "Blue/Cyan 13",
+      "rgb": [
+        206,
+        224,
+        240
+      ],
+      "hex": "#CEE0F0"
+    },
+    {
+      "code": "C14",
+      "name": "Blue/Cyan 14",
+      "rgb": [
+        235,
+        245,
+        244
+      ],
+      "hex": "#EBF5F4"
+    },
+    {
+      "code": "C15",
+      "name": "Blue/Cyan 15",
+      "rgb": [
+        0,
+        170,
+        173
+      ],
+      "hex": "#00AAAD"
+    },
+    {
+      "code": "C16",
+      "name": "Blue/Cyan 16",
+      "rgb": [
+        0,
+        76,
+        125
+      ],
+      "hex": "#004C7D"
+    },
+    {
+      "code": "C17",
+      "name": "Blue/Cyan 17",
+      "rgb": [
+        91,
+        212,
+        246
+      ],
+      "hex": "#5BD4F6"
+    },
+    {
+      "code": "C18",
+      "name": "Blue/Cyan 18",
+      "rgb": [
+        54,
+        81,
+        92
+      ],
+      "hex": "#36515C"
+    },
+    {
+      "code": "C19",
+      "name": "Blue/Cyan 19",
+      "rgb": [
+        15,
+        144,
+        157
+      ],
+      "hex": "#0F909D"
+    },
+    {
+      "code": "C20",
+      "name": "Blue/Cyan 20",
+      "rgb": [
+        0,
+        132,
+        183
+      ],
+      "hex": "#0084B7"
+    },
+    {
+      "code": "C21",
+      "name": "Blue/Cyan 21",
+      "rgb": [
+        221,
+        236,
+        250
+      ],
+      "hex": "#DDECFA"
+    },
+    {
+      "code": "C22",
+      "name": "Blue/Cyan 22",
+      "rgb": [
+        132,
+        186,
+        194
+      ],
+      "hex": "#84BAC2"
+    },
+    {
+      "code": "C23",
+      "name": "Blue/Cyan 23",
+      "rgb": [
+        203,
+        219,
+        219
+      ],
+      "hex": "#CBDBDB"
+    },
+    {
+      "code": "C24",
+      "name": "Blue/Cyan 24",
+      "rgb": [
+        136,
+        189,
+        226
+      ],
+      "hex": "#88BDE2"
+    },
+    {
+      "code": "C25",
+      "name": "Blue/Cyan 25",
+      "rgb": [
+        179,
+        236,
+        224
+      ],
+      "hex": "#B3ECE0"
+    },
+    {
+      "code": "C26",
+      "name": "Blue/Cyan 26",
+      "rgb": [
+        62,
+        158,
+        191
+      ],
+      "hex": "#3E9EBF"
+    },
+    {
+      "code": "C27",
+      "name": "Blue/Cyan 27",
+      "rgb": [
+        233,
+        240,
+        243
+      ],
+      "hex": "#E9F0F3"
+    },
+    {
+      "code": "C28",
+      "name": "Blue/Cyan 28",
+      "rgb": [
+        194,
+        205,
+        227
+      ],
+      "hex": "#C2CDE3"
+    },
+    {
+      "code": "C29",
+      "name": "Blue/Cyan 29",
+      "rgb": [
+        88,
+        107,
+        143
+      ],
+      "hex": "#586B8F"
+    },
+    {
+      "code": "D1",
+      "name": "Purple/Blue 1",
+      "rgb": [
+        114,
+        146,
+        226
+      ],
+      "hex": "#7292E2"
+    },
+    {
+      "code": "D2",
+      "name": "Purple/Blue 2",
+      "rgb": [
+        110,
+        140,
+        204
+      ],
+      "hex": "#6E8CCC"
+    },
+    {
+      "code": "D3",
+      "name": "Purple/Blue 3",
+      "rgb": [
+        19,
+        65,
+        154
+      ],
+      "hex": "#13419A"
+    },
+    {
+      "code": "D4",
+      "name": "Purple/Blue 4",
+      "rgb": [
+        30,
+        49,
+        117
+      ],
+      "hex": "#1E3175"
+    },
+    {
+      "code": "D5",
+      "name": "Purple/Blue 5",
+      "rgb": [
+        184,
+        80,
+        178
+      ],
+      "hex": "#B850B2"
+    },
+    {
+      "code": "D6",
+      "name": "Purple/Blue 6",
+      "rgb": [
+        173,
+        146,
+        233
+      ],
+      "hex": "#AD92E9"
+    },
+    {
+      "code": "D7",
+      "name": "Purple/Blue 7",
+      "rgb": [
+        95,
+        45,
+        145
+      ],
+      "hex": "#5F2D91"
+    },
+    {
+      "code": "D8",
+      "name": "Purple/Blue 8",
+      "rgb": [
+        215,
+        205,
+        241
+      ],
+      "hex": "#D7CDF1"
+    },
+    {
+      "code": "D9",
+      "name": "Purple/Blue 9",
+      "rgb": [
+        189,
+        178,
+        230
+      ],
+      "hex": "#BDB2E6"
+    },
+    {
+      "code": "D10",
+      "name": "Purple/Blue 10",
+      "rgb": [
+        37,
+        27,
+        88
+      ],
+      "hex": "#251B58"
+    },
+    {
+      "code": "D11",
+      "name": "Purple/Blue 11",
+      "rgb": [
+        162,
+        187,
+        231
+      ],
+      "hex": "#A2BBE7"
+    },
+    {
+      "code": "D12",
+      "name": "Purple/Blue 12",
+      "rgb": [
+        207,
+        139,
+        190
+      ],
+      "hex": "#CF8BBE"
+    },
+    {
+      "code": "D13",
+      "name": "Purple/Blue 13",
+      "rgb": [
+        184,
+        0,
+        150
+      ],
+      "hex": "#B80096"
+    },
+    {
+      "code": "D14",
+      "name": "Purple/Blue 14",
+      "rgb": [
+        161,
+        55,
+        167
+      ],
+      "hex": "#A137A7"
+    },
+    {
+      "code": "D15",
+      "name": "Purple/Blue 15",
+      "rgb": [
+        74,
+        56,
+        138
+      ],
+      "hex": "#4A388A"
+    },
+    {
+      "code": "D16",
+      "name": "Purple/Blue 16",
+      "rgb": [
+        220,
+        232,
+        246
+      ],
+      "hex": "#DCE8F6"
+    },
+    {
+      "code": "D17",
+      "name": "Purple/Blue 17",
+      "rgb": [
+        174,
+        206,
+        240
+      ],
+      "hex": "#AECEF0"
+    },
+    {
+      "code": "D18",
+      "name": "Purple/Blue 18",
+      "rgb": [
+        179,
+        142,
+        219
+      ],
+      "hex": "#B38EDB"
+    },
+    {
+      "code": "D19",
+      "name": "Purple/Blue 19",
+      "rgb": [
+        232,
+        210,
+        234
+      ],
+      "hex": "#E8D2EA"
+    },
+    {
+      "code": "D20",
+      "name": "Purple/Blue 20",
+      "rgb": [
+        180,
+        96,
+        195
+      ],
+      "hex": "#B460C3"
+    },
+    {
+      "code": "D21",
+      "name": "Purple/Blue 21",
+      "rgb": [
+        132,
+        42,
+        148
+      ],
+      "hex": "#842A94"
+    },
+    {
+      "code": "D22",
+      "name": "Purple/Blue 22",
+      "rgb": [
+        75,
+        94,
+        158
+      ],
+      "hex": "#4B5E9E"
+    },
+    {
+      "code": "D23",
+      "name": "Purple/Blue 23",
+      "rgb": [
+        214,
+        210,
+        226
+      ],
+      "hex": "#D6D2E2"
+    },
+    {
+      "code": "D24",
+      "name": "Purple/Blue 24",
+      "rgb": [
+        119,
+        118,
+        209
+      ],
+      "hex": "#7776D1"
+    },
+    {
+      "code": "D25",
+      "name": "Purple/Blue 25",
+      "rgb": [
+        56,
+        55,
+        168
+      ],
+      "hex": "#3837A8"
+    },
+    {
+      "code": "D26",
+      "name": "Purple/Blue 26",
+      "rgb": [
+        221,
+        200,
+        221
+      ],
+      "hex": "#DDC8DD"
+    },
+    {
+      "code": "E1",
+      "name": "Pink/Magenta 1",
+      "rgb": [
+        253,
+        214,
+        201
+      ],
+      "hex": "#FDD6C9"
+    },
+    {
+      "code": "E2",
+      "name": "Pink/Magenta 2",
+      "rgb": [
+        255,
+        216,
+        244
+      ],
+      "hex": "#FFD8F4"
+    },
+    {
+      "code": "E3",
+      "name": "Pink/Magenta 3",
+      "rgb": [
+        255,
+        160,
+        195
+      ],
+      "hex": "#FFA0C3"
+    },
+    {
+      "code": "E4",
+      "name": "Pink/Magenta 4",
+      "rgb": [
+        246,
+        122,
+        171
+      ],
+      "hex": "#F67AAB"
+    },
+    {
+      "code": "E5",
+      "name": "Pink/Magenta 5",
+      "rgb": [
+        218,
+        91,
+        149
+      ],
+      "hex": "#DA5B95"
+    },
+    {
+      "code": "E6",
+      "name": "Pink/Magenta 6",
+      "rgb": [
+        255,
+        75,
+        120
+      ],
+      "hex": "#FF4B78"
+    },
+    {
+      "code": "E7",
+      "name": "Pink/Magenta 7",
+      "rgb": [
+        158,
+        21,
+        107
+      ],
+      "hex": "#9E156B"
+    },
+    {
+      "code": "E8",
+      "name": "Pink/Magenta 8",
+      "rgb": [
+        255,
+        225,
+        230
+      ],
+      "hex": "#FFE1E6"
+    },
+    {
+      "code": "E9",
+      "name": "Pink/Magenta 9",
+      "rgb": [
+        243,
+        120,
+        202
+      ],
+      "hex": "#F378CA"
+    },
+    {
+      "code": "E10",
+      "name": "Pink/Magenta 10",
+      "rgb": [
+        190,
+        49,
+        109
+      ],
+      "hex": "#BE316D"
+    },
+    {
+      "code": "E11",
+      "name": "Pink/Magenta 11",
+      "rgb": [
+        255,
+        232,
+        218
+      ],
+      "hex": "#FFE8DA"
+    },
+    {
+      "code": "E12",
+      "name": "Pink/Magenta 12",
+      "rgb": [
+        255,
+        165,
+        198
+      ],
+      "hex": "#FFA5C6"
+    },
+    {
+      "code": "E13",
+      "name": "Pink/Magenta 13",
+      "rgb": [
+        181,
+        56,
+        131
+      ],
+      "hex": "#B53883"
+    },
+    {
+      "code": "E14",
+      "name": "Pink/Magenta 14",
+      "rgb": [
+        255,
+        221,
+        199
+      ],
+      "hex": "#FFDDC7"
+    },
+    {
+      "code": "E15",
+      "name": "Pink/Magenta 15",
+      "rgb": [
+        229,
+        198,
+        208
+      ],
+      "hex": "#E5C6D0"
+    },
+    {
+      "code": "E16",
+      "name": "Pink/Magenta 16",
+      "rgb": [
+        249,
+        242,
+        235
+      ],
+      "hex": "#F9F2EB"
+    },
+    {
+      "code": "E17",
+      "name": "Pink/Magenta 17",
+      "rgb": [
+        231,
+        220,
+        230
+      ],
+      "hex": "#E7DCE6"
+    },
+    {
+      "code": "E18",
+      "name": "Pink/Magenta 18",
+      "rgb": [
+        255,
+        211,
+        230
+      ],
+      "hex": "#FFD3E6"
+    },
+    {
+      "code": "E19",
+      "name": "Pink/Magenta 19",
+      "rgb": [
+        255,
+        213,
+        236
+      ],
+      "hex": "#FFD5EC"
+    },
+    {
+      "code": "E20",
+      "name": "Pink/Magenta 20",
+      "rgb": [
+        243,
+        220,
+        232
+      ],
+      "hex": "#F3DCE8"
+    },
+    {
+      "code": "E21",
+      "name": "Pink/Magenta 21",
+      "rgb": [
+        189,
+        156,
+        163
+      ],
+      "hex": "#BD9CA3"
+    },
+    {
+      "code": "E22",
+      "name": "Pink/Magenta 22",
+      "rgb": [
+        197,
+        120,
+        165
+      ],
+      "hex": "#C578A5"
+    },
+    {
+      "code": "E23",
+      "name": "Pink/Magenta 23",
+      "rgb": [
+        163,
+        122,
+        155
+      ],
+      "hex": "#A37A9B"
+    },
+    {
+      "code": "E24",
+      "name": "Pink/Magenta 24",
+      "rgb": [
+        244,
+        232,
+        255
+      ],
+      "hex": "#F4E8FF"
+    },
+    {
+      "code": "F1",
+      "name": "Red 1",
+      "rgb": [
+        255,
+        127,
+        103
+      ],
+      "hex": "#FF7F67"
+    },
+    {
+      "code": "F2",
+      "name": "Red 2",
+      "rgb": [
+        255,
+        93,
+        70
+      ],
+      "hex": "#FF5D46"
+    },
+    {
+      "code": "F3",
+      "name": "Red 3",
+      "rgb": [
+        227,
+        86,
+        74
+      ],
+      "hex": "#E3564A"
+    },
+    {
+      "code": "F4",
+      "name": "Red 4",
+      "rgb": [
+        199,
+        39,
+        13
+      ],
+      "hex": "#C7270D"
+    },
+    {
+      "code": "F5",
+      "name": "Red 5",
+      "rgb": [
+        190,
+        10,
+        39
+      ],
+      "hex": "#BE0A27"
+    },
+    {
+      "code": "F6",
+      "name": "Red 6",
+      "rgb": [
+        131,
+        65,
+        30
+      ],
+      "hex": "#83411E"
+    },
+    {
+      "code": "F7",
+      "name": "Red 7",
+      "rgb": [
+        115,
+        0,
+        55
+      ],
+      "hex": "#730037"
+    },
+    {
+      "code": "F8",
+      "name": "Red 8",
+      "rgb": [
+        171,
+        0,
+        34
+      ],
+      "hex": "#AB0022"
+    },
+    {
+      "code": "F9",
+      "name": "Red 9",
+      "rgb": [
+        222,
+        121,
+        149
+      ],
+      "hex": "#DE7995"
+    },
+    {
+      "code": "F10",
+      "name": "Red 10",
+      "rgb": [
+        171,
+        97,
+        60
+      ],
+      "hex": "#AB613C"
+    },
+    {
+      "code": "F11",
+      "name": "Red 11",
+      "rgb": [
+        92,
+        41,
+        41
+      ],
+      "hex": "#5C2929"
+    },
+    {
+      "code": "F12",
+      "name": "Red 12",
+      "rgb": [
+        243,
+        68,
+        97
+      ],
+      "hex": "#F34461"
+    },
+    {
+      "code": "F13",
+      "name": "Red 13",
+      "rgb": [
+        198,
+        66,
+        57
+      ],
+      "hex": "#C64239"
+    },
+    {
+      "code": "F14",
+      "name": "Red 14",
+      "rgb": [
+        255,
+        165,
+        187
+      ],
+      "hex": "#FFA5BB"
+    },
+    {
+      "code": "F15",
+      "name": "Red 15",
+      "rgb": [
+        188,
+        0,
+        24
+      ],
+      "hex": "#BC0018"
+    },
+    {
+      "code": "F16",
+      "name": "Red 16",
+      "rgb": [
+        255,
+        215,
+        203
+      ],
+      "hex": "#FFD7CB"
+    },
+    {
+      "code": "F17",
+      "name": "Red 17",
+      "rgb": [
+        241,
+        157,
+        138
+      ],
+      "hex": "#F19D8A"
+    },
+    {
+      "code": "F18",
+      "name": "Red 18",
+      "rgb": [
+        220,
+        123,
+        69
+      ],
+      "hex": "#DC7B45"
+    },
+    {
+      "code": "F19",
+      "name": "Red 19",
+      "rgb": [
+        199,
+        70,
+        81
+      ],
+      "hex": "#C74651"
+    },
+    {
+      "code": "F20",
+      "name": "Red 20",
+      "rgb": [
+        216,
+        168,
+        158
+      ],
+      "hex": "#D8A89E"
+    },
+    {
+      "code": "F21",
+      "name": "Red 21",
+      "rgb": [
+        235,
+        157,
+        185
+      ],
+      "hex": "#EB9DB9"
+    },
+    {
+      "code": "F22",
+      "name": "Red 22",
+      "rgb": [
+        255,
+        212,
+        212
+      ],
+      "hex": "#FFD4D4"
+    },
+    {
+      "code": "F23",
+      "name": "Red 23",
+      "rgb": [
+        234,
+        132,
+        116
+      ],
+      "hex": "#EA8474"
+    },
+    {
+      "code": "F24",
+      "name": "Red 24",
+      "rgb": [
+        247,
+        193,
+        197
+      ],
+      "hex": "#F7C1C5"
+    },
+    {
+      "code": "F25",
+      "name": "Red 25",
+      "rgb": [
+        252,
+        87,
+        104
+      ],
+      "hex": "#FC5768"
+    },
+    {
+      "code": "G1",
+      "name": "Brown/Tan 1",
+      "rgb": [
+        255,
+        231,
+        200
+      ],
+      "hex": "#FFE7C8"
+    },
+    {
+      "code": "G2",
+      "name": "Brown/Tan 2",
+      "rgb": [
+        255,
+        214,
+        195
+      ],
+      "hex": "#FFD6C3"
+    },
+    {
+      "code": "G3",
+      "name": "Brown/Tan 3",
+      "rgb": [
+        238,
+        182,
+        148
+      ],
+      "hex": "#EEB694"
+    },
+    {
+      "code": "G4",
+      "name": "Brown/Tan 4",
+      "rgb": [
+        217,
+        165,
+        140
+      ],
+      "hex": "#D9A58C"
+    },
+    {
+      "code": "G5",
+      "name": "Brown/Tan 5",
+      "rgb": [
+        244,
+        150,
+        48
+      ],
+      "hex": "#F49630"
+    },
+    {
+      "code": "G6",
+      "name": "Brown/Tan 6",
+      "rgb": [
+        241,
+        153,
+        55
+      ],
+      "hex": "#F19937"
+    },
+    {
+      "code": "G7",
+      "name": "Brown/Tan 7",
+      "rgb": [
+        172,
+        116,
+        91
+      ],
+      "hex": "#AC745B"
+    },
+    {
+      "code": "G8",
+      "name": "Brown/Tan 8",
+      "rgb": [
+        105,
+        74,
+        66
+      ],
+      "hex": "#694A42"
+    },
+    {
+      "code": "G9",
+      "name": "Brown/Tan 9",
+      "rgb": [
+        247,
+        204,
+        157
+      ],
+      "hex": "#F7CC9D"
+    },
+    {
+      "code": "G10",
+      "name": "Brown/Tan 10",
+      "rgb": [
+        199,
+        131,
+        47
+      ],
+      "hex": "#C7832F"
+    },
+    {
+      "code": "G11",
+      "name": "Brown/Tan 11",
+      "rgb": [
+        211,
+        195,
+        145
+      ],
+      "hex": "#D3C391"
+    },
+    {
+      "code": "G12",
+      "name": "Brown/Tan 12",
+      "rgb": [
+        230,
+        185,
+        134
+      ],
+      "hex": "#E6B986"
+    },
+    {
+      "code": "G13",
+      "name": "Brown/Tan 13",
+      "rgb": [
+        198,
+        123,
+        79
+      ],
+      "hex": "#C67B4F"
+    },
+    {
+      "code": "G14",
+      "name": "Brown/Tan 14",
+      "rgb": [
+        141,
+        98,
+        66
+      ],
+      "hex": "#8D6242"
+    },
+    {
+      "code": "G15",
+      "name": "Brown/Tan 15",
+      "rgb": [
+        246,
+        247,
+        226
+      ],
+      "hex": "#F6F7E2"
+    },
+    {
+      "code": "G16",
+      "name": "Brown/Tan 16",
+      "rgb": [
+        242,
+        231,
+        215
+      ],
+      "hex": "#F2E7D7"
+    },
+    {
+      "code": "G17",
+      "name": "Brown/Tan 17",
+      "rgb": [
+        120,
+        101,
+        98
+      ],
+      "hex": "#786562"
+    },
+    {
+      "code": "G18",
+      "name": "Brown/Tan 18",
+      "rgb": [
+        254,
+        245,
+        235
+      ],
+      "hex": "#FEF5EB"
+    },
+    {
+      "code": "G19",
+      "name": "Brown/Tan 19",
+      "rgb": [
+        240,
+        171,
+        71
+      ],
+      "hex": "#F0AB47"
+    },
+    {
+      "code": "G20",
+      "name": "Brown/Tan 20",
+      "rgb": [
+        174,
+        105,
+        73
+      ],
+      "hex": "#AE6949"
+    },
+    {
+      "code": "G21",
+      "name": "Brown/Tan 21",
+      "rgb": [
+        191,
+        140,
+        110
+      ],
+      "hex": "#BF8C6E"
+    },
+    {
+      "code": "H2",
+      "name": "Gray/Neutral 2",
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "hex": "#FFFFFF"
+    },
+    {
+      "code": "H3",
+      "name": "Gray/Neutral 3",
+      "rgb": [
+        155,
+        155,
+        155
+      ],
+      "hex": "#9B9B9B"
+    },
+    {
+      "code": "H4",
+      "name": "Gray/Neutral 4",
+      "rgb": [
+        109,
+        109,
+        109
+      ],
+      "hex": "#6D6D6D"
+    },
+    {
+      "code": "H5",
+      "name": "Gray/Neutral 5",
+      "rgb": [
+        77,
+        77,
+        77
+      ],
+      "hex": "#4D4D4D"
+    },
+    {
+      "code": "H6",
+      "name": "Gray/Neutral 6",
+      "rgb": [
+        58,
+        58,
+        58
+      ],
+      "hex": "#3A3A3A"
+    },
+    {
+      "code": "H7",
+      "name": "Gray/Neutral 7",
+      "rgb": [
+        0,
+        0,
+        0
+      ],
+      "hex": "#000000"
+    },
+    {
+      "code": "H8",
+      "name": "Gray/Neutral 8",
+      "rgb": [
+        255,
+        240,
+        241
+      ],
+      "hex": "#FFF0F1"
+    },
+    {
+      "code": "H9",
+      "name": "Gray/Neutral 9",
+      "rgb": [
+        227,
+        230,
+        223
+      ],
+      "hex": "#E3E6DF"
+    },
+    {
+      "code": "H10",
+      "name": "Gray/Neutral 10",
+      "rgb": [
+        226,
+        224,
+        231
+      ],
+      "hex": "#E2E0E7"
+    },
+    {
+      "code": "H11",
+      "name": "Gray/Neutral 11",
+      "rgb": [
+        188,
+        184,
+        181
+      ],
+      "hex": "#BCB8B5"
+    },
+    {
+      "code": "H12",
+      "name": "Gray/Neutral 12",
+      "rgb": [
+        247,
+        243,
+        225
+      ],
+      "hex": "#F7F3E1"
+    },
+    {
+      "code": "H13",
+      "name": "Gray/Neutral 13",
+      "rgb": [
+        234,
+        221,
+        200
+      ],
+      "hex": "#EADDC8"
+    },
+    {
+      "code": "H14",
+      "name": "Gray/Neutral 14",
+      "rgb": [
+        184,
+        200,
+        197
+      ],
+      "hex": "#B8C8C5"
+    },
+    {
+      "code": "H15",
+      "name": "Gray/Neutral 15",
+      "rgb": [
+        153,
+        171,
+        172
+      ],
+      "hex": "#99ABAC"
+    },
+    {
+      "code": "H16",
+      "name": "Gray/Neutral 16",
+      "rgb": [
+        68,
+        66,
+        54
+      ],
+      "hex": "#444236"
+    },
+    {
+      "code": "H17",
+      "name": "Gray/Neutral 17",
+      "rgb": [
+        250,
+        251,
+        245
+      ],
+      "hex": "#FAFBF5"
+    },
+    {
+      "code": "H18",
+      "name": "Gray/Neutral 18",
+      "rgb": [
+        254,
+        254,
+        238
+      ],
+      "hex": "#FEFEEE"
+    },
+    {
+      "code": "H19",
+      "name": "Gray/Neutral 19",
+      "rgb": [
+        251,
+        242,
+        228
+      ],
+      "hex": "#FBF2E4"
+    },
+    {
+      "code": "H20",
+      "name": "Gray/Neutral 20",
+      "rgb": [
+        158,
+        174,
+        173
+      ],
+      "hex": "#9EAEAD"
+    },
+    {
+      "code": "H21",
+      "name": "Gray/Neutral 21",
+      "rgb": [
+        253,
+        255,
+        242
+      ],
+      "hex": "#FDFFF2"
+    },
+    {
+      "code": "H22",
+      "name": "Gray/Neutral 22",
+      "rgb": [
+        237,
+        237,
+        231
+      ],
+      "hex": "#EDEDE7"
+    },
+    {
+      "code": "H23",
+      "name": "Gray/Neutral 23",
+      "rgb": [
+        180,
+        184,
+        167
+      ],
+      "hex": "#B4B8A7"
+    },
+    {
+      "code": "M1",
+      "name": "Mixed/Muted 1",
+      "rgb": [
+        174,
+        187,
+        168
+      ],
+      "hex": "#AEBBA8"
+    },
+    {
+      "code": "M2",
+      "name": "Mixed/Muted 2",
+      "rgb": [
+        114,
+        147,
+        118
+      ],
+      "hex": "#729376"
+    },
+    {
+      "code": "M3",
+      "name": "Mixed/Muted 3",
+      "rgb": [
+        106,
+        136,
+        144
+      ],
+      "hex": "#6A8890"
+    },
+    {
+      "code": "M4",
+      "name": "Mixed/Muted 4",
+      "rgb": [
+        190,
+        179,
+        157
+      ],
+      "hex": "#BEB39D"
+    },
+    {
+      "code": "M5",
+      "name": "Mixed/Muted 5",
+      "rgb": [
+        184,
+        183,
+        140
+      ],
+      "hex": "#B8B78C"
+    },
+    {
+      "code": "M6",
+      "name": "Mixed/Muted 6",
+      "rgb": [
+        178,
+        172,
+        147
+      ],
+      "hex": "#B2AC93"
+    },
+    {
+      "code": "M7",
+      "name": "Mixed/Muted 7",
+      "rgb": [
+        188,
+        159,
+        148
+      ],
+      "hex": "#BC9F94"
+    },
+    {
+      "code": "M8",
+      "name": "Mixed/Muted 8",
+      "rgb": [
+        150,
+        131,
+        129
+      ],
+      "hex": "#968381"
+    },
+    {
+      "code": "M9",
+      "name": "Mixed/Muted 9",
+      "rgb": [
+        179,
+        157,
+        136
+      ],
+      "hex": "#B39D88"
+    },
+    {
+      "code": "M10",
+      "name": "Mixed/Muted 10",
+      "rgb": [
+        183,
+        150,
+        163
+      ],
+      "hex": "#B796A3"
+    },
+    {
+      "code": "M11",
+      "name": "Mixed/Muted 11",
+      "rgb": [
+        176,
+        150,
+        185
+      ],
+      "hex": "#B096B9"
+    },
+    {
+      "code": "M12",
+      "name": "Mixed/Muted 12",
+      "rgb": [
+        104,
+        89,
+        81
+      ],
+      "hex": "#685951"
+    },
+    {
+      "code": "M13",
+      "name": "Mixed/Muted 13",
+      "rgb": [
+        199,
+        149,
+        130
+      ],
+      "hex": "#C79582"
+    },
+    {
+      "code": "M14",
+      "name": "Mixed/Muted 14",
+      "rgb": [
+        202,
+        105,
+        79
+      ],
+      "hex": "#CA694F"
+    },
+    {
+      "code": "M15",
+      "name": "Mixed/Muted 15",
+      "rgb": [
+        146,
+        159,
+        169
+      ],
+      "hex": "#929FA9"
+    },
+    {
+      "code": "H1",
+      "name": "Transparent",
+      "rgb": null,
+      "hex": "transparent"
+    }
+  ]
+}
