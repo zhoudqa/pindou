@@ -110,11 +110,15 @@ def render_png(
                       num, fill=(60, 60, 60), font=small_font)
 
     # Cells
+    EMPTY_FILL = (236, 236, 236)
     for y in range(rows):
         for x in range(cols):
             color = pattern.cells[y][x].color
             x0 = grid_x0 + x * cell
             y0 = grid_y0 + y * cell
+            if color.transparent:
+                draw.rectangle([x0, y0, x0 + cell, y0 + cell], fill=EMPTY_FILL)
+                continue
             draw.rectangle([x0, y0, x0 + cell, y0 + cell], fill=color.rgb)
             txt_color = text_color_for_bg(color.rgb)
             tb = draw.textbbox((0, 0), color.code, font=font)

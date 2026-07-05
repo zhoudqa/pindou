@@ -34,15 +34,13 @@ def _box_bounds(box: np.ndarray):
 class MedianCutQuantizer:
     """Classic median-cut algorithm operating on RGB pixel buckets."""
 
-    def quantize(self, image: np.ndarray, max_colors: int) -> tuple[np.ndarray, np.ndarray]:
-        h, w = image.shape[:2]
-        pixels = image.reshape(-1, 3).astype(np.float64)
+    def quantize_pixels(self, pixels: np.ndarray, max_colors: int) -> tuple[np.ndarray, np.ndarray]:
+        pixels = pixels.reshape(-1, 3).astype(np.float64)
         n = pixels.shape[0]
         k = max(1, min(max_colors, n))
 
         boxes = [pixels]
         while len(boxes) < k:
-            # pick the box with the largest single-channel range
             target_idx = -1
             target_range = -1.0
             target_ch = 0
@@ -56,7 +54,7 @@ class MedianCutQuantizer:
                     target_idx = i
                     target_ch = ch
             if target_idx < 0:
-                break  # no splittable box left
+                break
             box = boxes.pop(target_idx)
             order = np.argsort(box[:, target_ch])
             box = box[order]
@@ -65,11 +63,15 @@ class MedianCutQuantizer:
             boxes.append(box[mid:])
 
         reps = np.array([b.mean(axis=0) for b in boxes], dtype=np.float64)
-        # assign labels: nearest representative
         d = np.linalg.norm(pixels[:, None, :] - reps[None, :, :], axis=2)
         labels = np.argmin(d, axis=1)
         reps_uint8 = np.clip(reps, 0, 255).astype(np.uint8)
-        return reps_uint8, labels.reshape(h, w)
+        return reps_uint8, labels
+
+    def quantize(self, image: np.ndarray, max_colors: int) -> tuple[np.ndarray, np.ndarray]:
+        h, w = image.shape[:2]
+        reps, labels = self.quantize_pixels(image.reshape(-1, 3), max_colors)
+        return reps, labels.reshape(h, w)
 
 
 class KMeansQuantizer:
@@ -79,11 +81,10 @@ class KMeansQuantizer:
         self.seed = seed
         self.sample = sample
 
-    def quantize(self, image: np.ndarray, max_colors: int) -> tuple[np.ndarray, np.ndarray]:
+    def quantize_pixels(self, pixels: np.ndarray, max_colors: int) -> tuple[np.ndarray, np.ndarray]:
         from sklearn.cluster import KMeans
 
-        h, w = image.shape[:2]
-        pixels = image.reshape(-1, 3).astype(np.float64)
+        pixels = pixels.reshape(-1, 3).astype(np.float64)
         n = pixels.shape[0]
         k = max(1, min(max_colors, n))
 
@@ -99,7 +100,12 @@ class KMeansQuantizer:
         reps = km.cluster_centers_
         labels = km.predict(pixels)
         reps_uint8 = np.clip(reps, 0, 255).astype(np.uint8)
-        return reps_uint8, labels.reshape(h, w)
+        return reps_uint8, labels
+
+    def quantize(self, image: np.ndarray, max_colors: int) -> tuple[np.ndarray, np.ndarray]:
+        h, w = image.shape[:2]
+        reps, labels = self.quantize_pixels(image.reshape(-1, 3), max_colors)
+        return reps, labels.reshape(h, w)
 
 
 def make_quantizer(cfg: QuantizerCfg, seed: int = 42) -> Quantizer:

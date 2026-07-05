@@ -10,13 +10,19 @@ from typing import Optional
 
 @dataclass(frozen=True)
 class PaletteColor:
-    """A single palette entry (e.g. an Artkal bead color)."""
+    """A single palette entry (e.g. an Artkal bead color).
+
+    ``transparent`` marks the special "no bead" color (Artkal H1): pixels that
+    are transparent/empty in the source map to it and are excluded from bead
+    counts and rendered as blank cells.
+    """
 
     code: str
     rgb: tuple[int, int, int]
     lab: tuple[float, float, float]
     hex: str = ""
     name: str = ""
+    transparent: bool = False
 
     def __post_init__(self) -> None:
         if not self.hex:

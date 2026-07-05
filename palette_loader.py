@@ -46,6 +46,9 @@ def load_palette(path: str | None = None) -> list[PaletteColor]:
         data = json.load(f)
 
     entries = list(_entry_colors(data))
+    # Separate transparent entries (rgb is None / hex 'transparent') which act
+    # as the special "no bead" color (e.g. Artkal H1) from solid colors.
+    transparent_entries = [e for e in entries if not e.get("rgb")]
     valid = [e for e in entries if e.get("rgb")]
     if not valid:
         raise ValueError(f"No valid RGB entries found in palette {path}")
@@ -54,6 +57,17 @@ def load_palette(path: str | None = None) -> list[PaletteColor]:
     labs = rgb_to_lab(rgbs)
 
     colors: list[PaletteColor] = []
+    # Transparent colors first (e.g. H1). rgb/lab are placeholders; matching
+    # never selects them because the mapper is built from non-transparent only.
+    for e in transparent_entries:
+        colors.append(PaletteColor(
+            code=str(e.get("code", "")).strip(),
+            rgb=(0, 0, 0),
+            lab=(0.0, 0.0, 0.0),
+            hex=str(e.get("hex", "")),
+            name=str(e.get("name", "Transparent")),
+            transparent=True,
+        ))
     for e, lab in zip(valid, labs):
         rgb = tuple(int(c) for c in e["rgb"])
         lab_t = (float(lab[0]), float(lab[1]), float(lab[2]))

@@ -19,12 +19,12 @@ from models import Cell, PaletteColor, Pattern
 def test_load_palette_artkal():
     pal = load_palette()
     assert len(pal) > 100
-    # transparent entry (H1) filtered out
-    assert all(p.rgb is not None for p in pal)
-    assert all(isinstance(p.lab, tuple) and len(p.lab) == 3 for p in pal)
+    # H1 is now included as the transparent/no-bead color
+    assert any(p.transparent and p.code == "H1" for p in pal)
+    solid = [p for p in pal if not p.transparent]
+    assert all(p.rgb is not None and p.lab is not None for p in solid)
     codes = {p.code for p in pal}
     assert "A1" in codes
-    assert "H1" not in codes  # transparent filtered
 
 
 def test_mapper_nearest_is_itself():
@@ -116,7 +116,7 @@ def test_dithering_off_is_deterministic():
 
 
 def test_statistics_sorted_desc():
-    pal = load_palette()
+    pal = [c for c in load_palette() if not c.transparent]
     a, b, c = pal[0], pal[1], pal[2]
     cells = [[Cell(0, 0, a), Cell(1, 0, b), Cell(2, 0, a)],
              [Cell(0, 1, a), Cell(1, 1, c), Cell(2, 1, a)]]
@@ -132,11 +132,58 @@ def test_statistics_sorted_desc():
 def test_reproducibility_same_input_same_output():
     rng = np.random.default_rng(7)
     img = rng.integers(0, 256, size=(30, 30, 3), dtype=np.uint8)
+    empty = np.zeros((30, 30), dtype=bool)
     pal = load_palette()
-    cfg = Config(width=20, height=20, max_colors=12, dither=True, seed=42)
+    cfg = Config(width=20, height=20, max_colors=12, dither=True, seed=42, auto_trim=False)
     import main as main_mod
-    p1 = main_mod.build_pattern(img, cfg, pal)
-    p2 = main_mod.build_pattern(img, cfg, pal)
+    p1 = main_mod.build_pattern(img, empty, cfg, pal)
+    p2 = main_mod.build_pattern(img, empty, cfg, pal)
     a = [[c.color.code for c in row] for row in p1.cells]
     b = [[c.color.code for c in row] for row in p2.cells]
     assert a == b
+
+
+def test_palette_includes_transparent_h1():
+    pal = load_palette()
+    transp = [c for c in pal if c.transparent]
+    assert len(transp) == 1
+    assert transp[0].code == "H1"
+
+
+def test_transparent_pixels_become_h1_and_excluded_from_stats():
+    pal = load_palette()
+    h1 = [c for c in pal if c.transparent][0]
+    # 8x8 image: left half opaque red, right half fully transparent
+    rgb = np.zeros((8, 8, 3), dtype=np.uint8)
+    rgb[:, :4] = (220, 20, 20)
+    empty = np.zeros((8, 8), dtype=bool)
+    empty[:, 4:] = True
+    cfg = Config(width=8, height=8, max_colors=5, dither=False, auto_trim=False)
+    import main as main_mod
+    p = main_mod.build_pattern(rgb, empty, cfg, pal)
+    right_codes = {p.cells[y][x].color.code for y in range(8) for x in range(4, 8)}
+    assert right_codes == {h1.code}
+    left_codes = {p.cells[y][x].color.code for y in range(8) for x in range(4)}
+    assert h1.code not in left_codes
+    s = compute_statistics(p)
+    assert h1.code not in {c[0] for c in s.counts}
+    assert s.total_beads == 32  # only the 4x8 opaque half
+
+
+def test_autocrop_removes_large_empty_border():
+    pal = load_palette()
+    rgb = np.zeros((100, 100, 3), dtype=np.uint8)
+    rgb[40:60, 40:60] = (200, 50, 50)  # small content in center
+    empty = np.zeros((100, 100), dtype=bool)
+    empty[:40, :] = True
+    empty[60:, :] = True
+    empty[:, :40] = True
+    empty[:, 60:] = True
+    cfg = Config(width=20, height=20, max_colors=5, dither=False, auto_trim=True, trim_margin=2)
+    import main as main_mod
+    p = main_mod.build_pattern(rgb, empty, cfg, pal)
+    h1 = [c for c in pal if c.transparent][0]
+    empty_cells = sum(1 for c in p.iter_colors() if c.transparent)
+    content_cells = sum(1 for c in p.iter_colors() if not c.transparent)
+    assert content_cells > 0
+    assert empty_cells < content_cells  # border trimmed, not dominating

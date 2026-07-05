@@ -40,6 +40,8 @@ class Config:
     export_pdf: bool = False
     export_excel: bool = False
     seed: int = 42
+    auto_trim: bool = True
+    trim_margin: int = 2  # empty layers to keep around content
 
     def cell_size(self, width: Optional[int] = None, height: Optional[int] = None) -> int:
         """Pick a cell size in px (24-40) that fits the board_size constraint."""

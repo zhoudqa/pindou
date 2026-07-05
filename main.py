@@ -15,31 +15,69 @@ from typing import Optional, Sequence
 import numpy as np
 
 import utils
+from autocrop import content_bbox, crop_to_content
 from config import ColorMetric, Config, CropMode, Quantizer
-from dithering import map_to_subset
-from image_loader import load_image
+from dithering import EMPTY, map_to_subset
+from image_loader import load_with_alpha
 from mapper import PaletteMapper
-from models import Cell, Pattern
+from models import Cell, PaletteColor, Pattern
 from palette_loader import DEFAULT_PALETTE_PATH, load_palette
 from quantizer import make_quantizer
-from resize import resize_image
+from resize import resize_pair
 from statistics import compute_statistics
 
 
 def build_pattern(
-    image: np.ndarray,
+    rgb: np.ndarray,
+    empty_mask: np.ndarray,
     config: Config,
     palette,
 ) -> Pattern:
-    """Run the core pipeline and return the :class:`Pattern`."""
+    """Run the core pipeline and return the :class:`Pattern`.
+
+    ``rgb`` and ``empty_mask`` describe the source image (empty = transparent /
+    white pixels destined to become the H1/no-bead color). The source is first
+    auto-cropped to its content (keeping ~``trim_margin`` empty layers), then
+    resized to the bead grid.
+    """
     utils.set_seed(config.seed)
 
-    resized = resize_image(image, config.width, config.height, config.crop_mode)
-    quantizer = make_quantizer(config.quantizer, seed=config.seed)
-    reps, _ = quantizer.quantize(resized, config.max_colors)
+    transparent_colors = [c for c in palette if c.transparent]
+    solid = [c for c in palette if not c.transparent]
+    if transparent_colors:
+        empty_color = transparent_colors[0]
+    else:
+        empty_color = PaletteColor(
+            code="H1", rgb=(235, 235, 235),
+            lab=tuple(float(v) for v in __import__("lab").rgb1_to_lab((235, 235, 235))),
+            hex="#EBEBEB", name="Empty", transparent=True,
+        )
 
-    mapper = PaletteMapper(palette, metric=config.color_metric)
-    subset = []
+    src_h, src_w = rgb.shape[:2]
+    if config.auto_trim:
+        bbox = content_bbox(empty_mask)
+        if bbox is not None:
+            y0, y1, x0, x1 = bbox
+            ch = max(1, y1 - y0 + 1)
+            cw = max(1, x1 - x0 + 1)
+            # source-px margin that maps to ~trim_margin grid cells around content
+            my = int(config.trim_margin * ch / max(1, config.height - 2 * config.trim_margin))
+            mx = int(config.trim_margin * cw / max(1, config.width - 2 * config.trim_margin))
+            rgb, empty_mask = crop_to_content(rgb, empty_mask, my, mx)
+
+    rgb_grid, empty_grid = resize_pair(
+        rgb, empty_mask, config.width, config.height, config.crop_mode
+    )
+    h, w = rgb_grid.shape[:2]
+
+    quantizer = make_quantizer(config.quantizer, seed=config.seed)
+    content_pixels = rgb_grid[~empty_grid]
+    if content_pixels.size == 0:
+        content_pixels = rgb_grid.reshape(-1, 3)
+    reps, _ = quantizer.quantize_pixels(content_pixels.astype(np.uint8), config.max_colors)
+
+    mapper = PaletteMapper(solid, metric=config.color_metric)
+    subset: list[PaletteColor] = []
     seen = set()
     for r in reps:
         pc = mapper.find_nearest((int(r[0]), int(r[1]), int(r[2])))
@@ -47,13 +85,16 @@ def build_pattern(
             seen.add(pc.code)
             subset.append(pc)
 
-    labels = map_to_subset(resized, subset, enabled=config.dither)
+    labels = map_to_subset(rgb_grid, subset, enabled=config.dither, empty_mask=empty_grid)
 
     cells = [
-        [Cell(x=x, y=y, color=subset[labels[y, x]]) for x in range(config.width)]
-        for y in range(config.height)
+        [
+            Cell(x=x, y=y, color=(empty_color if labels[y, x] == EMPTY else subset[labels[y, x]]))
+            for x in range(w)
+        ]
+        for y in range(h)
     ]
-    return Pattern(width=config.width, height=config.height, cells=cells)
+    return Pattern(width=w, height=h, cells=cells)
 
 
 def parse_args(argv: Optional[Sequence[str]] = None) -> Config:
@@ -84,6 +125,11 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> Config:
     p.add_argument("--export-pdf", action="store_true", default=False)
     p.add_argument("--export-excel", action="store_true", default=False)
     p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--trim", dest="auto_trim", action="store_true", default=True,
+                   help="auto-crop empty (transparent/white) borders (default)")
+    p.add_argument("--no-trim", dest="auto_trim", action="store_false")
+    p.add_argument("--trim-margin", type=int, default=2,
+                   help="empty layers to keep around content")
     p.add_argument("--title", default="Bead Pattern")
 
     a = p.parse_args(argv)
@@ -106,6 +152,8 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> Config:
         export_pdf=a.export_pdf,
         export_excel=a.export_excel,
         seed=a.seed,
+        auto_trim=a.auto_trim,
+        trim_margin=a.trim_margin,
     )
     cfg._title = a.title  # type: ignore[attr-defined]
     return cfg
@@ -113,13 +161,15 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> Config:
 
 def run(cfg: Config) -> Pattern:
     palette = load_palette(cfg.palette or None)
-    image = load_image(cfg.input)
+    rgb, empty_mask = load_with_alpha(cfg.input)
     t0 = time.time()
-    pattern = build_pattern(image, cfg, palette)
+    pattern = build_pattern(rgb, empty_mask, cfg, palette)
     stats = compute_statistics(pattern)
     dt = time.time() - t0
-    print(f"[pipeline] {cfg.width}x{cfg.height} -> "
-          f"{stats.total_colors} colors, {stats.total_beads} beads ({dt:.2f}s)")
+    empty_count = sum(1 for c in pattern.iter_colors() if c.transparent)
+    print(f"[pipeline] {pattern.width}x{pattern.height} -> "
+          f"{stats.total_colors} colors, {stats.total_beads} beads "
+          f"(+{empty_count} empty/H1) ({dt:.2f}s)")
 
     title = getattr(cfg, "_title", "Bead Pattern")
     base, _ = os.path.splitext(cfg.output)

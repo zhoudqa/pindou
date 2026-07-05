@@ -97,6 +97,10 @@ def _draw_grid_page(c, pattern, rx, ry, cpp, rpp, cell, title):
             color = pattern.cells[gy][gx].color
             px = base_x + i * cell
             py = y_top - (j + 1) * cell
+            if color.transparent:
+                c.setFillColorRGB(0.92, 0.92, 0.92)
+                c.rect(px, py, cell, cell, fill=1, stroke=0)
+                continue
             c.setFillColorRGB(*[v / 255 for v in color.rgb])
             c.rect(px, py, cell, cell, fill=1, stroke=0)
             txt = text_color_for_bg(color.rgb)

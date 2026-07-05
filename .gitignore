@@ -1,0 +1,14 @@
+**/*.png
+**/*.jpeg
+**/*.xlsx
+
+# generated PDF outputs (keep the reference color chart)
+**/*.pdf
+!M_MINI_Beads_RGB_Color_Chart_2025.pdf
+
+# python cache
+__pycache__/
+*.pyc
+
+# macOS Finder metadata
+.DS_Store

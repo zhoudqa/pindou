@@ -23,6 +23,8 @@ def compute_statistics(pattern: Pattern) -> Stats:
     counter: Counter[str] = Counter()
     hex_by_code: dict[str, str] = {}
     for color in pattern.iter_colors():
+        if color.transparent:
+            continue  # H1 / empty cells are filtered out of all counts
         counter[color.code] += 1
         hex_by_code[color.code] = color.hex
     ordered = sorted(counter.items(), key=lambda kv: (-kv[1], kv[0]))

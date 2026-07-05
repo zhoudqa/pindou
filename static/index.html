@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bead Pattern Generator</title>
+<style>
+  :root {
+    --bg: #f5f5f7;
+    --surface: #fff;
+    --border: #e0e0e0;
+    --text: #1d1d1f;
+    --text2: #6e6e73;
+    --accent: #0071e3;
+    --accent-hover: #0077ed;
+    --radius: 12px;
+    --shadow: 0 2px 12px rgba(0,0,0,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+  .container{max-width:960px;margin:0 auto;padding:32px 20px;width:100%}
+  header{text-align:center;margin-bottom:32px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+  header .title-group{flex:1;min-width:280px}
+  h1{font-size:28px;font-weight:700;letter-spacing:-.3px}
+  header p{color:var(--text2);font-size:14px;margin-top:4px}
+  .lang-btn{padding:6px 14px;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text2);font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;white-space:nowrap}
+  .lang-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .lang-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media(max-width:720px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--surface);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);border:1px solid var(--border)}
+  .card-title{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--text2);margin-bottom:16px}
+  .drop-zone{position:relative;border:2px dashed var(--border);border-radius:8px;padding:40px 20px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s;min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .drop-zone:hover,.drop-zone.dragover{border-color:var(--accent);background:#f0f7ff}
+  .drop-zone.has-image{padding:0;border-style:solid;border-color:var(--border)}
+  .drop-zone img{max-width:100%;max-height:320px;border-radius:6px;display:block;margin:0 auto}
+  .drop-zone .icon{font-size:40px;margin-bottom:8px;opacity:.4}
+  .drop-zone .hint{font-size:14px;color:var(--text2)}
+  .drop-zone .hint strong{color:var(--accent)} 
+  .drop-zone input[type=file]{display:none}
+  .form-row{display:flex;gap:12px;margin-bottom:14px}
+  .form-group{flex:1}
+  .form-group label{display:flex;justify-content:space-between;font-size:13px;font-weight:500;color:var(--text);margin-bottom:4px}
+  .form-group label span{color:var(--accent);font-weight:600}
+  input[type=range]{width:100%;-webkit-appearance:none;height:4px;border-radius:2px;background:var(--border);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);cursor:pointer;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .toggle-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;margin-bottom:6px}
+  .toggle-row label{font-size:13px;font-weight:500;color:var(--text)}
+  .toggle{position:relative;width:40px;height:24px;flex-shrink:0}
+  .toggle input{opacity:0;width:0;height:0}
+  .toggle .slider{position:absolute;cursor:pointer;inset:0;background:var(--border);border-radius:12px;transition:.2s}
+  .toggle .slider::before{content:"";position:absolute;height:18px;width:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+  .toggle input:checked+.slider{background:var(--accent)}
+  .toggle input:checked+.slider::before{transform:translateX(16px)}
+  select{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:6px;font-size:13px;background:#fff;color:var(--text);outline:none;cursor:pointer}
+  select:focus{border-color:var(--accent)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 24px;border:none;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;transition:all .2s;text-decoration:none}
+  .btn-primary{background:var(--accent);color:#fff;width:100%}
+  .btn-primary:hover{background:var(--accent-hover)}
+  .btn-primary:disabled{opacity:.5;cursor:not-allowed}
+  .btn-secondary{background:var(--bg);color:var(--text);border:1px solid var(--border)}
+  .btn-secondary:hover{background:var(--border)}
+  .btn-group{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .result-area{margin-top:24px}
+  .result-area.hidden{display:none}
+  .result-img{max-width:100%;border-radius:8px;border:1px solid var(--border)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+  .stat{padding:12px;background:var(--bg);border-radius:8px;text-align:center}
+  .stat .num{font-size:20px;font-weight:700;color:var(--accent)}
+  .stat .lbl{font-size:11px;color:var(--text2);text-transform:uppercase;letter-spacing:.3px;margin-top:2px}
+  .spinner{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1d1d1f;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;z-index:999;opacity:0;transition:opacity .3s;pointer-events:none}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="title-group">
+      <h1 data-i18n="title">Bead Pattern Generator</h1>
+      <p data-i18n="subtitle">Artkal 221 — Convert any image into a bead pattern</p>
+    </div>
+    <div>
+      <button class="lang-btn active" id="langZh" onclick="setLang('zh')">中文</button>
+      <button class="lang-btn" id="langEn" onclick="setLang('en')">EN</button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div>
+      <div class="card">
+        <div class="card-title" data-i18n="sourceImage">Source Image</div>
+        <div class="drop-zone" id="dropZone">
+          <div id="dropPlaceholder">
+            <div class="icon">+</div>
+            <div class="hint"><span data-i18n="dropHint">Drag &amp; drop an image, or </span><strong data-i18n="browse">browse</strong></div>
+          </div>
+          <img id="preview" style="display:none" alt="preview">
+          <input type="file" id="fileInput" accept="image/*">
+        </div>
+      </div>
+
+      <div class="result-area hidden" id="resultArea">
+        <div class="card">
+          <div class="card-title" data-i18n="pattern">Pattern</div>
+          <img class="result-img" id="resultImg" alt="pattern">
+          <div class="stats" id="stats"></div>
+          <div class="btn-group" id="downloadBtns"></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="card-title" data-i18n="settings">Settings</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="width">Width <span id="wVal">64</span></label>
+            <input type="range" id="width" min="10" max="200" value="64">
+          </div>
+          <div class="form-group">
+            <label data-i18n="height">Height <span id="hVal">64</span></label>
+            <input type="range" id="height" min="10" max="200" value="64">
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:14px">
+          <label data-i18n="maxColors">Max Colors <span id="cVal">20</span></label>
+          <input type="range" id="maxColors" min="2" max="221" value="20">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="cropMode">Crop Mode</label>
+            <select id="cropMode">
+              <option value="contain" data-i18n="contain">Contain</option>
+              <option value="cover" data-i18n="cover">Cover</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label data-i18n="trimMargin">Trim Margin</label>
+            <select id="trimMargin">
+              <option value="0" data-i18n="none">None</option>
+              <option value="1" data-i18n="cell1">1 cell</option>
+              <option value="2" data-i18n="cell2" selected>2 cells</option>
+              <option value="3" data-i18n="cell3">3 cells</option>
+              <option value="4" data-i18n="cell4">4 cells</option>
+            </select>
+          </div>
+        </div>
+
+    <div class="toggle-row">
+      <label data-i18n="dithering">Dithering</label>
+      <label class="toggle"><input type="checkbox" id="dither" checked><div class="slider"></div></label>
+    </div>
+    <div class="toggle-row">
+      <label data-i18n="autoTrim">Auto Trim</label>
+      <label class="toggle"><input type="checkbox" id="autoTrim" checked><div class="slider"></div></label>
+    </div>
+    <div class="toggle-row">
+      <label data-i18n="exportPdf">Export PDF</label>
+      <label class="toggle"><input type="checkbox" id="exportPdf"><div class="slider"></div></label>
+    </div>
+    <div class="toggle-row" style="margin-bottom:14px">
+      <label data-i18n="exportExcel">Export Excel</label>
+      <label class="toggle"><input type="checkbox" id="exportExcel"><div class="slider"></div></label>
+    </div>
+
+        <button class="btn btn-primary" id="genBtn" disabled data-i18n="generate">Generate</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const I18N = {
+  en: {
+    title:'Bead Pattern Generator', subtitle:'Artkal 221 — Convert any image into a bead pattern',
+    sourceImage:'Source Image', pattern:'Pattern', settings:'Settings',
+    dropHint:'Drag & drop an image (≤30MB), or ', browse:'browse',
+    width:'Width', height:'Height', maxColors:'Max Colors',
+    cropMode:'Crop Mode', contain:'Contain', cover:'Cover',
+    trimMargin:'Trim Margin', none:'None', cell1:'1 cell', cell2:'2 cells', cell3:'3 cells', cell4:'4 cells',
+    dithering:'Dithering', autoTrim:'Auto Trim', exportPdf:'Export PDF', exportExcel:'Export Excel',
+    generate:'Generate', generating:'Generating',
+    gridSize:'Grid Size', colors:'Colors', beads:'Beads', empty:'Empty',
+    downloadPNG:'Download PNG', downloadPDF:'Download PDF', downloadExcel:'Download Excel',
+    toastSelect:'Please select an image file', toastGen:'Pattern generated!', toastErr:'Error',
+    toastTooLarge:'Image too large (max 30MB)',
+  },
+  zh: {
+    title:'串珠图案生成器', subtitle:'Artkal 221 — 将任意图片转换为串珠图案',
+    sourceImage:'源图片', pattern:'图案', settings:'设置',
+    dropHint:'拖放图片至此（≤30MB），或', browse:'选择文件',
+    width:'宽度', height:'高度', maxColors:'最大颜色数',
+    cropMode:'裁剪模式', contain:'包含', cover:'填充',
+    trimMargin:'空白边距', none:'无', cell1:'1格', cell2:'2格', cell3:'3格', cell4:'4格',
+    dithering:'抖动', autoTrim:'自动修剪', exportPdf:'导出 PDF', exportExcel:'导出 Excel',
+    generate:'生成', generating:'生成中…',
+    gridSize:'网格尺寸', colors:'颜色数', beads:'珠子数', empty:'空位',
+    downloadPNG:'下载 PNG', downloadPDF:'下载 PDF', downloadExcel:'下载 Excel',
+    toastSelect:'请选择一张图片', toastGen:'图案已生成！', toastErr:'错误',
+    toastTooLarge:'图片过大（最大 30MB）',
+  }
+};
+
+let lang = localStorage.getItem('pindou_lang') || 'zh';
+
+function setLang(l){
+  lang = l;
+  localStorage.setItem('pindou_lang', l);
+  document.getElementById('langZh').className = 'lang-btn' + (l==='zh'?' active':'');
+  document.getElementById('langEn').className = 'lang-btn' + (l==='en'?' active':'');
+  document.documentElement.lang = l;
+  applyLang();
+}
+
+function t(key){ return I18N[lang][key] || key; }
+
+function applyLang(){
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    const text = t(key);
+    if(el.tagName==='OPTION'){
+      el.textContent = text;
+    } else if(el.tagName==='LABEL' || el.tagName==='BUTTON'){
+      // Preserve child spans (like value numbers)
+      const span = el.querySelector('span');
+      if(span) el.childNodes[0].textContent = text.split(span.outerHTML)[0] || text;
+      else el.childNodes[0].textContent = text;
+    } else {
+      el.textContent = text;
+    }
+  });
+  // Re-apply button text if it was changed by generating state
+  if(!genBtn.disabled) genBtn.textContent = t('generate');
+}
+
+// --- Elements ---
+const dropZone = document.getElementById('dropZone');
+const dropPlaceholder = document.getElementById('dropPlaceholder');
+const fileInput = document.getElementById('fileInput');
+const preview = document.getElementById('preview');
+const genBtn = document.getElementById('genBtn');
+const resultArea = document.getElementById('resultArea');
+const resultImg = document.getElementById('resultImg');
+const statsEl = document.getElementById('stats');
+const downloadBtns = document.getElementById('downloadBtns');
+const toast = document.getElementById('toast');
+const wSlider = document.getElementById('width');
+const hSlider = document.getElementById('height');
+const cSlider = document.getElementById('maxColors');
+const wVal = document.getElementById('wVal');
+const hVal = document.getElementById('hVal');
+const cVal = document.getElementById('cVal');
+
+let currentFile = null;
+const MAX_MB = 30;
+
+wSlider.oninput = () => wVal.textContent = wSlider.value;
+hSlider.oninput = () => hVal.textContent = hSlider.value;
+cSlider.oninput = () => cVal.textContent = cSlider.value;
+
+dropZone.onclick = () => fileInput.click();
+dropZone.ondragover = e => { e.preventDefault(); dropZone.classList.add('dragover'); };
+dropZone.ondragleave = () => dropZone.classList.remove('dragover');
+dropZone.ondrop = e => { e.preventDefault(); dropZone.classList.remove('dragover'); handleFile(e.dataTransfer.files[0]); };
+fileInput.onchange = () => { if(fileInput.files[0]) handleFile(fileInput.files[0]); };
+
+function handleFile(f){
+  if(!f || !f.type.startsWith('image/')) return showToast(t('toastSelect'));
+  if(f.size > MAX_MB*1024*1024) return showToast(`${t('toastTooLarge')}（${(f.size/1024/1024).toFixed(1)}MB）`);
+  currentFile = f;
+  const reader = new FileReader();
+  reader.onload = e => {
+    preview.src = e.target.result;
+    preview.style.display = 'block';
+    dropPlaceholder.style.display = 'none';
+    dropZone.classList.add('has-image');
+    genBtn.disabled = false;
+  };
+  reader.readAsDataURL(f);
+}
+
+genBtn.onclick = async () => {
+  if(!currentFile) return;
+  genBtn.disabled = true;
+  genBtn.innerHTML = '<span class="spinner"></span> ' + t('generating');
+  resultArea.classList.add('hidden');
+
+  const fd = new FormData();
+  fd.append('image', currentFile);
+  fd.append('width', wSlider.value);
+  fd.append('height', hSlider.value);
+  fd.append('max_colors', cSlider.value);
+  fd.append('dither', document.getElementById('dither').checked);
+  fd.append('crop_mode', document.getElementById('cropMode').value);
+  fd.append('auto_trim', document.getElementById('autoTrim').checked);
+  fd.append('trim_margin', document.getElementById('trimMargin').value);
+  fd.append('export_pdf', document.getElementById('exportPdf').checked);
+  fd.append('export_excel', document.getElementById('exportExcel').checked);
+
+  try {
+    const res = await fetch('/api/generate', { method:'POST', body:fd });
+    if(!res.ok){ const e=await res.json().catch(()=>({})); throw new Error(e.detail||`${res.status}`); }
+    const data = await res.json();
+
+    resultImg.src = data.png;
+    resultImg.onload = () => {
+      resultArea.classList.remove('hidden');
+      resultImg.scrollIntoView({ behavior:'smooth', block:'start' });
+    };
+
+    const s = data.stats;
+    statsEl.innerHTML = `
+      <div class="stat"><div class="num">${s.width}×${s.height}</div><div class="lbl">${t('gridSize')}</div></div>
+      <div class="stat"><div class="num">${s.colors}</div><div class="lbl">${t('colors')}</div></div>
+      <div class="stat"><div class="num">${s.beads}</div><div class="lbl">${t('beads')}</div></div>
+      <div class="stat"><div class="num">${(s.width*s.height - s.beads)}</div><div class="lbl">${t('empty')}</div></div>
+    `;
+
+    let html = `<a class="btn btn-secondary" href="${data.png}" download>${t('downloadPNG')}</a>`;
+    if(data.pdf) html += `<a class="btn btn-secondary" href="${data.pdf}" download>${t('downloadPDF')}</a>`;
+    if(data.xlsx) html += `<a class="btn btn-secondary" href="${data.xlsx}" download>${t('downloadExcel')}</a>`;
+    downloadBtns.innerHTML = html;
+
+    showToast(t('toastGen'));
+  } catch(e){
+    showToast(t('toastErr') + ': ' + e.message);
+  } finally {
+    genBtn.disabled = false;
+    genBtn.textContent = t('generate');
+  }
+};
+
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// Init
+setLang(lang);
+</script>
+</body>
+</html>

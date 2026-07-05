@@ -26,10 +26,14 @@ def render_excel(pattern: Pattern, stats: Stats, output: str) -> None:
         ws.row_dimensions[y + 2].height = 26
         for x in range(pattern.width):
             color = pattern.cells[y][x].color
-            cell = ws.cell(row=y + 2, column=x + 2, value=color.code)
-            cell.fill = PatternFill("solid", fgColor=color.hex.lstrip("#"))
-            txt = "%02X%02X%02X" % text_color_for_bg(color.rgb)
-            cell.font = Font(color=txt, size=8, bold=True)
+            value = "" if color.transparent else color.code
+            cell = ws.cell(row=y + 2, column=x + 2, value=value)
+            if color.transparent:
+                cell.fill = PatternFill("solid", fgColor="ECECEC")
+            else:
+                cell.fill = PatternFill("solid", fgColor=color.hex.lstrip("#"))
+                txt = "%02X%02X%02X" % text_color_for_bg(color.rgb)
+                cell.font = Font(color=txt, size=8, bold=True)
             cell.alignment = center
     # axis headers
     ws.cell(row=1, column=1, value="")
@@ -72,7 +76,7 @@ def render_excel(pattern: Pattern, stats: Stats, output: str) -> None:
     seen = set()
     row = 2
     for color in pattern.iter_colors():
-        if color.code in seen:
+        if color.transparent or color.code in seen:
             continue
         seen.add(color.code)
         ws3.cell(row=row, column=1, value=color.code)
