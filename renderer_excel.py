@@ -23,6 +23,17 @@ _SIDE_GRAY = Side(style="thin", color=_GRID_GRAY)
 _SIDE_RED = Side(style="medium", color=_GRID_RED)
 
 
+def _argb(hex_: str) -> str:
+    """8-char ARGB with opaque alpha for openpyxl fills.
+
+    A 6-char "000000" is silently dropped by openpyxl (it normalizes to the
+    unset-default color), leaving a colorless fill that Excel renders white;
+    "FF000000" survives. Excel ignores the alpha byte for solid fills.
+    """
+    h = hex_.lstrip("#")
+    return h if len(h) == 8 else f"FF{h}"
+
+
 @lru_cache(maxsize=16)
 def _grid_border(left_red: bool, right_red: bool,
                  top_red: bool, bottom_red: bool) -> Border:
@@ -51,7 +62,7 @@ def render_excel(pattern: Pattern, stats: Stats, config: Config, output: str) ->
             if color.transparent:
                 cell.fill = PatternFill("solid", fgColor="ECECEC")
             else:
-                cell.fill = PatternFill("solid", fgColor=color.hex.lstrip("#"))
+                cell.fill = PatternFill("solid", fgColor=_argb(color.hex))
                 txt = "%02X%02X%02X" % text_color_for_bg(color.rgb)
                 cell.font = Font(color=txt, size=8, bold=True)
             cell.alignment = center
@@ -81,7 +92,7 @@ def render_excel(pattern: Pattern, stats: Stats, config: Config, output: str) ->
     for i, (code, hex_, count) in enumerate(stats.counts, start=2):
         ws2.cell(row=i, column=1, value=code)
         cc = ws2.cell(row=i, column=2, value=hex_)
-        cc.fill = PatternFill("solid", fgColor=hex_.lstrip("#"))
+        cc.fill = PatternFill("solid", fgColor=_argb(hex_))
         ws2.cell(row=i, column=3, value=count)
     total_row = len(stats.counts) + 2
     ws2.cell(row=total_row, column=1, value="Total Colors").font = Font(bold=True)
@@ -106,7 +117,7 @@ def render_excel(pattern: Pattern, stats: Stats, config: Config, output: str) ->
         ws3.cell(row=row, column=1, value=color.code)
         ws3.cell(row=row, column=2, value=color.name)
         cc = ws3.cell(row=row, column=3, value=color.hex)
-        cc.fill = PatternFill("solid", fgColor=color.hex.lstrip("#"))
+        cc.fill = PatternFill("solid", fgColor=_argb(color.hex))
         ws3.cell(row=row, column=4, value=color.rgb[0])
         ws3.cell(row=row, column=5, value=color.rgb[1])
         ws3.cell(row=row, column=6, value=color.rgb[2])

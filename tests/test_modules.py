@@ -234,3 +234,32 @@ def test_autocrop_removes_large_empty_border():
     content_cells = sum(1 for c in p.iter_colors() if not c.transparent)
     assert content_cells > 0
     assert empty_cells < content_cells  # border trimmed, not dominating
+
+
+def test_excel_pure_black_fill_is_opaque_ff000000(tmp_path):
+    """H7 (#000000) fills must survive the xlsx round-trip.
+
+    openpyxl silently drops PatternFill fgColor given as 6-char '000000'
+    (it collides with the unset default color), producing a fill with no
+    color that Excel renders as white. Fills must use 8-char ARGB.
+    """
+    from openpyxl import load_workbook
+
+    from renderer_excel import render_excel
+
+    black = PaletteColor(code="H7", rgb=(0, 0, 0), lab=(0.0, 0.0, 0.0))
+    cells = [[Cell(0, 0, black), Cell(1, 0, black)],
+             [Cell(0, 1, black), Cell(1, 1, black)]]
+    p = Pattern(width=2, height=2, cells=cells)
+    s = compute_statistics(p)
+    out = tmp_path / "black.xlsx"
+    render_excel(p, s, Config(), str(out))
+
+    wb = load_workbook(out)
+    grid = wb["Pattern"]["B2"]
+    assert grid.fill.patternType == "solid"
+    assert grid.fill.fgColor.rgb == "FF000000"
+
+    chip = wb["Statistics"]["B2"]  # color chip next to the H7 count
+    assert chip.fill.patternType == "solid"
+    assert chip.fill.fgColor.rgb == "FF000000"
