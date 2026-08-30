@@ -129,13 +129,13 @@ def render_png(
     # Grid lines
     if config.show_grid:
         for x in range(cols + 1):
-            color = _GRID_RED if x % 10 == 0 else _GRID_GRAY
-            w = 2 if x % 10 == 0 else 1
+            color = _GRID_RED if x % 5 == 0 else _GRID_GRAY
+            w = 2 if x % 5 == 0 else 1
             xx = grid_x0 + x * cell
             draw.line([xx, grid_y0, xx, grid_y0 + grid_h], fill=color, width=w)
         for y in range(rows + 1):
-            color = _GRID_RED if y % 10 == 0 else _GRID_GRAY
-            w = 2 if y % 10 == 0 else 1
+            color = _GRID_RED if y % 5 == 0 else _GRID_GRAY
+            w = 2 if y % 5 == 0 else 1
             yy = grid_y0 + y * cell
             draw.line([grid_x0, yy, grid_x0 + grid_w, yy], fill=color, width=w)
 

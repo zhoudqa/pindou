@@ -114,14 +114,14 @@ def _draw_grid_page(c, pattern, rx, ry, cpp, rpp, cell, title):
     gray_line = (0.86, 0.86, 0.86)
     for i in range(cpp + 1):
         gx = rx + i
-        red = (gx % 10 == 0)
+        red = (gx % 5 == 0)
         c.setStrokeColorRGB(*(red_line if red else gray_line))
         c.setLineWidth(0.8 if red else 0.25)
         px = base_x + i * cell
         c.line(px, y_top, px, y_top - rpp * cell)
     for j in range(rpp + 1):
         gy = ry + j
-        red = (gy % 10 == 0)
+        red = (gy % 5 == 0)
         c.setStrokeColorRGB(*(red_line if red else gray_line))
         c.setLineWidth(0.8 if red else 0.25)
         py = y_top - j * cell
