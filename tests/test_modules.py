@@ -154,18 +154,26 @@ def test_dithering_off_is_deterministic():
     assert np.array_equal(a, b)
 
 
-def test_statistics_sorted_desc():
+def test_statistics_sorted_asc_by_code():
     pal = [c for c in load_palette() if not c.transparent]
     a, b, c = pal[0], pal[1], pal[2]
     cells = [[Cell(0, 0, a), Cell(1, 0, b), Cell(2, 0, a)],
              [Cell(0, 1, a), Cell(1, 1, c), Cell(2, 1, a)]]
     p = Pattern(width=3, height=2, cells=cells)
     s = compute_statistics(p)
-    counts = [n for _, _, n in s.counts]
-    assert counts == sorted(counts, reverse=True)
-    assert s.counts[0][0] == a.code
+    codes = [code for code, _, _ in s.counts]
+    from statistics import _natural_key
+    assert codes == sorted(codes, key=_natural_key)
     assert s.total_beads == 6
     assert s.total_colors == 3
+
+
+def test_statistics_natural_sort_order():
+    """A2 should come before A10 (natural, not lexical, ordering)."""
+    from statistics import _natural_key
+    codes = ["A1", "A10", "A2", "A20", "A3", "B1", "B10", "B2"]
+    ordered = sorted(codes, key=_natural_key)
+    assert ordered == ["A1", "A2", "A3", "A10", "A20", "B1", "B2", "B10"]
 
 
 def test_reproducibility_same_input_same_output():
