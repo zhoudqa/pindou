@@ -199,7 +199,7 @@ async def generate(
         if export_excel:
             from renderer_excel import render_excel
             xlsx_path = OUTPUTS_DIR / f"pattern_{token}.xlsx"
-            render_excel(pattern, stats, str(xlsx_path))
+            render_excel(pattern, stats, cfg, str(xlsx_path))
             result["xlsx"] = f"/outputs/{xlsx_path.name}"
 
         _log("ok", size=len(content), colors=stats.total_colors,

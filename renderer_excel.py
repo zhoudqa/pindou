@@ -6,16 +6,36 @@ Sheet3: color information (code / name / hex / rgb / count)
 """
 from __future__ import annotations
 
+from functools import lru_cache
+
 from openpyxl import Workbook
-from openpyxl.styles import Alignment, Font, PatternFill
+from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
+from config import Config
 from models import Pattern
 from statistics import Stats
 from utils import text_color_for_bg
 
+_GRID_GRAY = "B4B4B4"  # renderer_png._GRID_GRAY (180, 180, 180)
+_GRID_RED = "DC2828"   # renderer_png._GRID_RED (220, 40, 40)
+_SIDE_GRAY = Side(style="thin", color=_GRID_GRAY)
+_SIDE_RED = Side(style="medium", color=_GRID_RED)
 
-def render_excel(pattern: Pattern, stats: Stats, output: str) -> None:
+
+@lru_cache(maxsize=16)
+def _grid_border(left_red: bool, right_red: bool,
+                 top_red: bool, bottom_red: bool) -> Border:
+    """Cell border matching the PNG grid: red guides every 5 cells, gray lines."""
+    return Border(
+        left=_SIDE_RED if left_red else _SIDE_GRAY,
+        right=_SIDE_RED if right_red else _SIDE_GRAY,
+        top=_SIDE_RED if top_red else _SIDE_GRAY,
+        bottom=_SIDE_RED if bottom_red else _SIDE_GRAY,
+    )
+
+
+def render_excel(pattern: Pattern, stats: Stats, config: Config, output: str) -> None:
     wb = Workbook()
 
     # Sheet 1: pattern grid
@@ -35,6 +55,10 @@ def render_excel(pattern: Pattern, stats: Stats, output: str) -> None:
                 txt = "%02X%02X%02X" % text_color_for_bg(color.rgb)
                 cell.font = Font(color=txt, size=8, bold=True)
             cell.alignment = center
+            if config.show_grid:
+                cell.border = _grid_border(
+                    x % 5 == 0, (x + 1) % 5 == 0, y % 5 == 0, (y + 1) % 5 == 0,
+                )
     # axis headers
     ws.cell(row=1, column=1, value="")
     for x in range(pattern.width):

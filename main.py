@@ -189,7 +189,7 @@ def run(cfg: Config) -> Pattern:
     if cfg.export_excel:
         from renderer_excel import render_excel
         xlsx_path = base + ".xlsx"
-        render_excel(pattern, stats, xlsx_path)
+        render_excel(pattern, stats, cfg, xlsx_path)
         print(f"[render] Excel -> {xlsx_path}")
 
     return pattern
