@@ -160,7 +160,7 @@ def _draw_stats_page(c, stats: Stats, title: str):
         c.setFillColorRGB(*[v / 255 for v in txt])
         c.drawCentredString(cx + chip_h / 2, cy + 4, "?")
         c.setFillColorRGB(0.1, 0.1, 0.1)
-        c.drawString(cx + chip_h + 4, cy + 4, f"{code}  {count}")
+        c.drawString(cx + chip_h + 4, cy + 4, f"{code}  x{count}")
     c.showPage()
 
 

@@ -174,7 +174,7 @@ def _draw_stats(draw, stats, x0, y0, per_row, chip_w, chip_h, font, right_edge):
         draw.rectangle([cx, cy, cx + chip_w - 4, cy + chip_h - 4], fill=rgb,
                        outline=(120, 120, 120))
         txt = text_color_for_bg(rgb)
-        text = f"{code} {count}"
+        text = f"{code} x{count}"
         draw.text((cx + 6, cy + (chip_h - 4 - font.size) // 2 - 2), text,
                   fill=txt, font=font)
     rows_n = (len(stats.counts) + per_row - 1) // per_row
